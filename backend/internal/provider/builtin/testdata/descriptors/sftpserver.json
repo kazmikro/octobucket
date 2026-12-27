@@ -1,0 +1,110 @@
+{
+  "id": "sftpserver",
+  "kind": "sftp",
+  "name": {
+    "key": "provider.sftpserver.name",
+    "text": "SFTP server"
+  },
+  "hint": {
+    "key": "provider.sftpserver.hint",
+    "text": "Files over SSH"
+  },
+  "badge": "SF",
+  "form": [
+    {
+      "id": "host",
+      "type": "text",
+      "label": {
+        "key": "field.sftp.host",
+        "text": "Server"
+      },
+      "placeholder": "sftp.example.com",
+      "required": true,
+      "monospace": true
+    },
+    {
+      "id": "port",
+      "type": "number",
+      "label": {
+        "key": "field.sftp.port",
+        "text": "Port"
+      },
+      "placeholder": "22"
+    },
+    {
+      "id": "user",
+      "type": "text",
+      "label": {
+        "key": "field.sftp.user",
+        "text": "User"
+      },
+      "required": true
+    },
+    {
+      "id": "password",
+      "type": "password",
+      "label": {
+        "key": "field.sftp.password",
+        "text": "Password"
+      },
+      "secret": true,
+      "clear": {
+        "key": "field.sftp.password.clear",
+        "text": "Remove the stored password"
+      }
+    },
+    {
+      "id": "privateKey",
+      "type": "pem",
+      "label": {
+        "key": "field.sftp.privateKey",
+        "text": "Private key"
+      },
+      "placeholder": "-----BEGIN OPENSSH PRIVATE KEY-----",
+      "secret": true,
+      "clear": {
+        "key": "field.sftp.privateKey.clear",
+        "text": "Remove the stored key"
+      },
+      "fromFile": {
+        "key": "field.sftp.privateKey.fromFile",
+        "text": "From file…"
+      }
+    },
+    {
+      "id": "passphrase",
+      "type": "password",
+      "label": {
+        "key": "field.sftp.passphrase",
+        "text": "Passphrase of the key"
+      },
+      "secret": true,
+      "clear": {
+        "key": "field.sftp.passphrase.clear",
+        "text": "Remove the stored passphrase"
+      }
+    },
+    {
+      "id": "root",
+      "type": "text",
+      "label": {
+        "key": "field.sftp.root",
+        "text": "Folder on the server"
+      },
+      "placeholder": "/",
+      "monospace": true
+    },
+    {
+      "id": "hostKey",
+      "type": "pin",
+      "label": {
+        "key": "field.sftp.hostKey",
+        "text": "Host key"
+      },
+      "clear": {
+        "key": "field.sftp.hostKey.clear",
+        "text": "Forget the host key"
+      }
+    }
+  ]
+}

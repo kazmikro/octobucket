@@ -1,0 +1,9 @@
+# Run through macos/scripts/lint.sh, which builds (with the tests, so that what
+# only the tests use counts as used) and hands Periphery the index.
+skip_build: true
+index_store_path: .build/debug/index/store
+# Models are decoded from JSON: a property nobody reads is still the shape of
+# the answer. Library targets are public for the app and the tests, so the
+# "redundant public" analysis would only flag every API.
+retain_codable_properties: true
+disable_redundant_public_analysis: true

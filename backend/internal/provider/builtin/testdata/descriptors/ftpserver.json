@@ -1,0 +1,109 @@
+{
+  "id": "ftpserver",
+  "kind": "ftp",
+  "name": {
+    "key": "provider.ftpserver.name",
+    "text": "FTP server"
+  },
+  "hint": {
+    "key": "provider.ftpserver.hint",
+    "text": "FTP or FTPS"
+  },
+  "badge": "FT",
+  "form": [
+    {
+      "id": "host",
+      "type": "text",
+      "label": {
+        "key": "field.ftp.host",
+        "text": "Server"
+      },
+      "placeholder": "ftp.example.com",
+      "required": true
+    },
+    {
+      "id": "tls",
+      "type": "choice",
+      "label": {
+        "key": "field.ftp.tls",
+        "text": "Encryption"
+      },
+      "choices": [
+        {
+          "id": "explicit",
+          "label": {
+            "key": "choice.ftp.tls.explicit",
+            "text": "TLS after connecting (explicit FTPS)"
+          }
+        },
+        {
+          "id": "implicit",
+          "label": {
+            "key": "choice.ftp.tls.implicit",
+            "text": "TLS from the start (implicit FTPS)"
+          }
+        },
+        {
+          "id": "none",
+          "label": {
+            "key": "choice.ftp.tls.none",
+            "text": "None (plain FTP, password sent in the clear)"
+          }
+        }
+      ],
+      "default": "explicit"
+    },
+    {
+      "id": "port",
+      "type": "number",
+      "label": {
+        "key": "field.ftp.port",
+        "text": "Port"
+      },
+      "placeholder": "21 / 990"
+    },
+    {
+      "id": "user",
+      "type": "text",
+      "label": {
+        "key": "field.ftp.user",
+        "text": "User"
+      },
+      "placeholder": "anonymous"
+    },
+    {
+      "id": "password",
+      "type": "password",
+      "label": {
+        "key": "field.ftp.password",
+        "text": "Password"
+      },
+      "secret": true
+    },
+    {
+      "id": "root",
+      "type": "text",
+      "label": {
+        "key": "field.ftp.root",
+        "text": "Folder on the server"
+      },
+      "placeholder": "/"
+    },
+    {
+      "id": "caCert",
+      "type": "pem",
+      "label": {
+        "key": "field.ftp.caCert",
+        "text": "CA certificate (PEM, optional)"
+      }
+    },
+    {
+      "id": "insecureTls",
+      "type": "bool",
+      "label": {
+        "key": "field.ftp.insecureTls",
+        "text": "Do not verify the TLS certificate (insecure)"
+      }
+    }
+  ]
+}

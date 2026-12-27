@@ -1,0 +1,77 @@
+---
+import { providers } from '../data/providers';
+
+const labels = { available: '', soon: ' · soon', later: ' · later' };
+---
+
+<section class="marquee" aria-label="Supported storage">
+  <ul class="visually-hidden">
+    {providers.map((p) => <li>{p.name}{labels[p.status]}</li>)}
+  </ul>
+  <div class="track" aria-hidden="true">
+    {[0, 1].map(() => providers.map((p, i) => (
+      <span class:list={['chip', p.status === 'available' ? (i % 2 === 0 ? 'purple' : 'amber') : 'upcoming']}>
+        {p.name}{labels[p.status]}
+      </span>
+    )))}
+  </div>
+</section>
+
+<style>
+  .marquee {
+    padding: 16px 0 40px;
+    overflow: hidden;
+  }
+
+  .track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-50% - 7px));
+    }
+  }
+
+  .chip {
+    padding: 12px 24px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .purple {
+    background: var(--purple-tint);
+  }
+
+  .amber {
+    background: var(--amber-tint);
+  }
+
+  .upcoming {
+    border: 2px dashed var(--purple-dash);
+    color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .track > :nth-child(n + 10) {
+      display: none;
+    }
+  }
+</style>

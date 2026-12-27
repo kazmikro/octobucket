@@ -1,0 +1,28 @@
+---
+import Agents from '../components/Agents.astro';
+import Arms from '../components/Arms.astro';
+import Cta from '../components/Cta.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Nav from '../components/Nav.astro';
+import Promises from '../components/Promises.astro';
+import ProviderMarquee from '../components/ProviderMarquee.astro';
+import Roadmap from '../components/Roadmap.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <ProviderMarquee />
+    <Arms />
+    <HowItWorks />
+    <Agents />
+    <Promises />
+    <Roadmap />
+    <Cta />
+  </main>
+  <Footer />
+</Base>

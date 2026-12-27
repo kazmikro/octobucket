@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Unlocking the Octobucket application lock: the user of the session proves
+     who they are (their own password, not an administrator's), every time. -->
+<policyconfig>
+  <vendor>Octobucket</vendor>
+  <icon_name>object-unlocked</icon_name>
+
+  <action id="org.octobucket.Octobucket.unlock">
+    <description>Unlock Octobucket</description>
+    <description xml:lang="ru">Разблокировать Octobucket</description>
+    <message>Authentication is required to unlock Octobucket</message>
+    <message xml:lang="ru">Для разблокировки Octobucket требуется аутентификация</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

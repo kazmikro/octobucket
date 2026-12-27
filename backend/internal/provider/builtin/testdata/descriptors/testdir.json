@@ -1,0 +1,34 @@
+{
+  "id": "testdir",
+  "kind": "testdir",
+  "name": {
+    "key": "provider.testdir.name",
+    "text": "Test folder"
+  },
+  "hint": {
+    "key": "provider.testdir.hint",
+    "text": "A local folder (debug only)"
+  },
+  "badge": "TD",
+  "form": [
+    {
+      "id": "root",
+      "type": "path",
+      "label": {
+        "key": "field.testdir.root",
+        "text": "Folder"
+      },
+      "placeholder": "/home/user/data",
+      "required": true
+    },
+    {
+      "id": "token",
+      "type": "password",
+      "label": {
+        "key": "field.testdir.token",
+        "text": "Token (optional)"
+      },
+      "secret": true
+    }
+  ]
+}

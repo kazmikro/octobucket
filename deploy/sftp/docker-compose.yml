@@ -1,0 +1,44 @@
+# Local SFTP test environment for Octobucket: two OpenSSH servers with
+# different host keys, SFTP only.
+#
+#   sftp-a  127.0.0.1:19222  host keys Ed25519 + RSA
+#   sftp-b  127.0.0.1:19223  host keys Ed25519 + ECDSA
+#
+#   make sftp-up | sftp-reset | sftp-down | sftp-logs
+#
+# The keys come from deploy/sftp/keys (make sftp-keys), independent of the
+# other stands. All credentials below are throwaway test values.
+
+name: octobucket-sftp-test
+
+x-sftp: &sftp
+  image: octobucket/sftp-test:10.0
+  build: .
+  volumes:
+    - ./keys:/keys:ro
+  tmpfs:
+    - /home
+  healthcheck:
+    test: ["CMD", "nc", "-z", "127.0.0.1", "22"]
+    interval: 2s
+    timeout: 2s
+    retries: 30
+
+services:
+  sftp-a:
+    <<: *sftp
+    environment:
+      SFTP_USER: octo
+      SFTP_PASS: octo-sftp-secret-0001
+      HOST_KEYS: host_a_ed25519 host_a_rsa
+    ports:
+      - "127.0.0.1:19222:22"
+
+  sftp-b:
+    <<: *sftp
+    environment:
+      SFTP_USER: octo
+      SFTP_PASS: octo-sftp-secret-0001
+      HOST_KEYS: host_b_ed25519 host_b_ecdsa
+    ports:
+      - "127.0.0.1:19223:22"

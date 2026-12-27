@@ -1,0 +1,295 @@
+{
+  "id": "aws",
+  "kind": "s3",
+  "name": {
+    "key": "provider.aws.name",
+    "text": "Amazon S3"
+  },
+  "hint": {
+    "key": "provider.aws.hint",
+    "text": "All AWS regions"
+  },
+  "badge": "S3",
+  "keysUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+  "form": [
+    {
+      "id": "region",
+      "type": "choice",
+      "label": {
+        "key": "field.s3.region",
+        "text": "Region"
+      },
+      "choices": [
+        {
+          "id": "us-east-1",
+          "label": {
+            "key": "",
+            "text": "us-east-1 · US East (N. Virginia)"
+          }
+        },
+        {
+          "id": "us-east-2",
+          "label": {
+            "key": "",
+            "text": "us-east-2 · US East (Ohio)"
+          }
+        },
+        {
+          "id": "us-west-1",
+          "label": {
+            "key": "",
+            "text": "us-west-1 · US West (N. California)"
+          }
+        },
+        {
+          "id": "us-west-2",
+          "label": {
+            "key": "",
+            "text": "us-west-2 · US West (Oregon)"
+          }
+        },
+        {
+          "id": "ca-central-1",
+          "label": {
+            "key": "",
+            "text": "ca-central-1 · Canada (Central)"
+          }
+        },
+        {
+          "id": "eu-central-1",
+          "label": {
+            "key": "",
+            "text": "eu-central-1 · Europe (Frankfurt)"
+          }
+        },
+        {
+          "id": "eu-central-2",
+          "label": {
+            "key": "",
+            "text": "eu-central-2 · Europe (Zurich)"
+          }
+        },
+        {
+          "id": "eu-west-1",
+          "label": {
+            "key": "",
+            "text": "eu-west-1 · Europe (Ireland)"
+          }
+        },
+        {
+          "id": "eu-west-2",
+          "label": {
+            "key": "",
+            "text": "eu-west-2 · Europe (London)"
+          }
+        },
+        {
+          "id": "eu-west-3",
+          "label": {
+            "key": "",
+            "text": "eu-west-3 · Europe (Paris)"
+          }
+        },
+        {
+          "id": "eu-north-1",
+          "label": {
+            "key": "",
+            "text": "eu-north-1 · Europe (Stockholm)"
+          }
+        },
+        {
+          "id": "eu-south-1",
+          "label": {
+            "key": "",
+            "text": "eu-south-1 · Europe (Milan)"
+          }
+        },
+        {
+          "id": "ap-northeast-1",
+          "label": {
+            "key": "",
+            "text": "ap-northeast-1 · Asia Pacific (Tokyo)"
+          }
+        },
+        {
+          "id": "ap-northeast-2",
+          "label": {
+            "key": "",
+            "text": "ap-northeast-2 · Asia Pacific (Seoul)"
+          }
+        },
+        {
+          "id": "ap-southeast-1",
+          "label": {
+            "key": "",
+            "text": "ap-southeast-1 · Asia Pacific (Singapore)"
+          }
+        },
+        {
+          "id": "ap-southeast-2",
+          "label": {
+            "key": "",
+            "text": "ap-southeast-2 · Asia Pacific (Sydney)"
+          }
+        },
+        {
+          "id": "ap-south-1",
+          "label": {
+            "key": "",
+            "text": "ap-south-1 · Asia Pacific (Mumbai)"
+          }
+        },
+        {
+          "id": "sa-east-1",
+          "label": {
+            "key": "",
+            "text": "sa-east-1 · South America (São Paulo)"
+          }
+        },
+        {
+          "id": "eusc-de-east-1",
+          "label": {
+            "key": "",
+            "text": "eusc-de-east-1 · AWS European Sovereign Cloud (Germany)"
+          }
+        },
+        {
+          "id": "cn-north-1",
+          "label": {
+            "key": "",
+            "text": "cn-north-1 · China (Beijing)"
+          }
+        },
+        {
+          "id": "cn-northwest-1",
+          "label": {
+            "key": "",
+            "text": "cn-northwest-1 · China (Ningxia)"
+          }
+        },
+        {
+          "id": "us-gov-west-1",
+          "label": {
+            "key": "",
+            "text": "us-gov-west-1 · AWS GovCloud (US-West)"
+          }
+        },
+        {
+          "id": "us-gov-east-1",
+          "label": {
+            "key": "",
+            "text": "us-gov-east-1 · AWS GovCloud (US-East)"
+          }
+        }
+      ],
+      "editable": true,
+      "default": "eu-central-1",
+      "half": true
+    },
+    {
+      "id": "endpoint",
+      "type": "url",
+      "label": {
+        "key": "field.s3.endpoint",
+        "text": "Endpoint"
+      },
+      "placeholderText": {
+        "key": "field.s3.endpoint.sdkDefault",
+        "text": "Default for the region"
+      },
+      "half": true,
+      "monospace": true
+    },
+    {
+      "id": "accessKeyId",
+      "type": "text",
+      "label": {
+        "key": "field.s3.accessKeyId",
+        "text": "Access Key ID"
+      },
+      "required": true,
+      "section": "keys",
+      "half": true,
+      "monospace": true
+    },
+    {
+      "id": "secretAccessKey",
+      "type": "password",
+      "label": {
+        "key": "field.s3.secretAccessKey",
+        "text": "Secret Access Key"
+      },
+      "required": true,
+      "secret": true,
+      "section": "keys",
+      "half": true
+    },
+    {
+      "id": "sessionToken",
+      "type": "password",
+      "label": {
+        "key": "field.s3.sessionToken",
+        "text": "Session Token"
+      },
+      "placeholderText": {
+        "key": "field.s3.sessionToken.placeholder",
+        "text": "Only for temporary credentials"
+      },
+      "secret": true,
+      "section": "advanced",
+      "clear": {
+        "key": "field.s3.sessionToken.clear",
+        "text": "Remove the stored session token"
+      }
+    },
+    {
+      "id": "pathStyle",
+      "type": "bool",
+      "label": {
+        "key": "field.s3.pathStyle",
+        "text": "Path-style addressing (endpoint/bucket/key)"
+      },
+      "default": false,
+      "section": "advanced"
+    },
+    {
+      "id": "caCert",
+      "type": "pem",
+      "label": {
+        "key": "field.s3.caCert",
+        "text": "Custom CA (PEM)"
+      },
+      "section": "advanced"
+    },
+    {
+      "id": "insecureTls",
+      "type": "bool",
+      "label": {
+        "key": "field.s3.insecureTls",
+        "text": "Do not verify the TLS certificate"
+      },
+      "section": "advanced",
+      "warning": {
+        "key": "field.s3.insecureTls.warning",
+        "text": "Anyone between you and the server could read or change your data. Prefer adding the server's CA certificate instead."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "keys",
+      "title": {
+        "key": "section.s3.keys",
+        "text": "Access Keys"
+      }
+    },
+    {
+      "id": "advanced",
+      "title": {
+        "key": "section.s3.advanced",
+        "text": "Advanced: session token, addressing, TLS"
+      },
+      "collapsed": true
+    }
+  ]
+}

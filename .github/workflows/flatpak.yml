@@ -1,0 +1,58 @@
+name: Flatpak
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  APP_ID: org.octobucket.Octobucket.Devel
+  MANIFEST: flatpak/org.octobucket.Octobucket.Devel.yml
+  BUNDLE: octobucket-devel-x86_64.flatpak
+
+jobs:
+  flatpak:
+    name: Build Flatpak bundle
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
+      # The runner's preinstalled toolchains, mounted to be deleted: the KDE
+      # SDK and the build fill the disk otherwise (export failed on
+      # min-free-space-percent).
+      options: >-
+        --privileged
+        -v /usr/share/dotnet:/host/dotnet
+        -v /usr/local/lib/android:/host/android
+        -v /opt/hostedtoolcache:/host/toolcache
+        -v /opt/ghc:/host/ghc
+    steps:
+      - name: Free disk space
+        run: |
+          df -h /
+          rm -rf /host/dotnet/* /host/android/* /host/toolcache/* /host/ghc/*
+          df -h /
+      - uses: actions/checkout@v7
+      # flatpak-builder runs directly, not through
+      # flathub-infra/flatpak-github-actions: that action is still on Node.js 20.
+      - uses: actions/cache@v5
+        with:
+          path: .flatpak-builder
+          key: flatpak-builder-x86_64-${{ hashFiles('flatpak/**') }}-${{ github.sha }}
+          restore-keys: |
+            flatpak-builder-x86_64-${{ hashFiles('flatpak/**') }}-
+            flatpak-builder-x86_64-
+      - name: Build
+        run: >
+          flatpak-builder --repo=repo --disable-rofiles-fuse --install-deps-from=flathub
+          --force-clean --default-branch=master --arch=x86_64 --ccache
+          flatpak_app "$MANIFEST"
+      - name: Bundle
+        run: >
+          flatpak build-bundle repo "$BUNDLE"
+          --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
+          --arch=x86_64 "$APP_ID" master
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.BUNDLE }}
+          path: ${{ env.BUNDLE }}

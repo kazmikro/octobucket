@@ -1,0 +1,67 @@
+# Local S3 test environment for Octobucket: RustFS.
+#
+#   make rustfs-up     start servers, seed users/buckets/data (builds the seed image the first time)
+#   make rustfs-reset  wipe everything (data lives on tmpfs) and seed again
+#   make rustfs-down   stop
+#
+# Ports are shifted to 19xxx so they don't clash with php-fpm/other services on 9000.
+# All credentials below are throwaway test values.
+
+name: octobucket-test
+
+x-rustfs: &rustfs
+  image: docker.io/rustfs/rustfs:1.0.7
+  environment: &rustfs-env
+    RUSTFS_ACCESS_KEY: octoroot
+    RUSTFS_SECRET_KEY: octoroot-secret-0001
+    RUSTFS_VOLUMES: /data
+  # The server runs as rustfs (10001): tmpfs is root's otherwise.
+  tmpfs:
+    - /data:uid=10001,gid=10001
+    - /logs:uid=10001,gid=10001
+
+services:
+  rustfs:
+    <<: *rustfs
+    environment:
+      <<: *rustfs-env
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "127.0.0.1:19000:9000"
+      - "127.0.0.1:19001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  rustfs-tls:
+    <<: *rustfs
+    environment:
+      <<: *rustfs-env
+      RUSTFS_TLS_PATH: /certs
+    volumes:
+      - ./certs/public.crt:/certs/rustfs_cert.pem:ro
+      - ./certs/private.key:/certs/rustfs_key.pem:ro
+    ports:
+      - "127.0.0.1:19443:9000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsSk", "https://localhost:9000/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  seed:
+    image: octobucket/rustfs-seed:mc-2025-08-13
+    build: .
+    profiles: ["seed"]
+    environment:
+      ROOT_USER: octoroot
+      ROOT_PASSWORD: octoroot-secret-0001
+    command: ["/seed/seed.sh"]
+    volumes:
+      - ./seed.sh:/seed/seed.sh:ro
+      - ./policies:/seed/policies:ro
+    depends_on:
+      rustfs:
+        condition: service_healthy

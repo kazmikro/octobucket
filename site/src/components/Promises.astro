@@ -1,0 +1,112 @@
+---
+import mascot from '../assets/octobucket-icon.svg';
+import { pledges } from '../data/pledges';
+---
+
+<section id="promises" class="promises">
+  <div class="inner container">
+    <div class="intro">
+      <p class="bubble" aria-hidden="true">Pinky promise. All eight of them.</p>
+      <img class="peek" src={mascot.src} alt="" width={220} height={206} loading="lazy" decoding="async" />
+      <h2 class="section-title">Things this octopus will never do.</h2>
+      <p class="section-lead">Storage tools are powerful and a little scary. These are the promises the code keeps.</p>
+    </div>
+    <ul class="list">
+      {pledges.map((pledge) => (
+        <li>
+          <h3><span class="visually-hidden">Never </span>{pledge.title}</h3>
+          <p>{pledge.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .promises {
+    background: var(--cream);
+    padding: 88px 0;
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .intro {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .bubble {
+    padding: 16px 22px;
+    border-radius: 24px 24px 24px 6px;
+    background: #fff;
+    box-shadow: 0 10px 30px -18px rgba(58, 13, 67, 0.4);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--purple-deep);
+  }
+
+  .intro :global(.peek) {
+    width: 220px;
+    height: auto;
+    animation: peek 6s ease-in-out infinite;
+  }
+
+  @keyframes peek {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0);
+    }
+    40% {
+      transform: translateY(-8px) rotate(-3deg);
+    }
+    60% {
+      transform: translateY(-8px) rotate(2deg);
+    }
+  }
+
+  h2 {
+    font-size: clamp(36px, 5vw, 56px);
+  }
+
+  .list {
+    flex: 1.4 1 460px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list li {
+    background: #fff;
+    border-radius: 24px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .list p {
+    color: var(--text-muted);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+</style>

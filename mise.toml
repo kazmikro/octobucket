@@ -1,0 +1,5 @@
+[tools]
+go = "1.27.4"
+node = "24"
+periphery = "3.8.0"
+swiftlint = "0.65.1"

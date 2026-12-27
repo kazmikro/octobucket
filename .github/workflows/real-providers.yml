@@ -1,0 +1,40 @@
+# Real-provider smoke tests (Stage 5, case 5.7). Manual only: they create and
+# delete an isolated bucket "octobucket-test-<random>" on the chosen provider.
+# Credentials come from repository secrets, e.g. for Hetzner:
+#   HETZNER_KEY, HETZNER_SECRET (and the region below).
+name: Real providers
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Provider preset
+        type: choice
+        options: [hetzner, aws, r2, b2]
+      region:
+        description: Region (fsn1, eu-central-1, auto, us-west-004, …)
+        required: true
+      jurisdiction:
+        description: Jurisdiction (R2 only; default, eu, fedramp)
+        default: ""
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    environment: real-providers # protect the secrets with required reviewers
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend/go.mod
+      - name: Install rclone
+        run: scripts/install-rclone.sh
+      - name: Run
+        env:
+          OCTO_REAL_PROVIDER: ${{ inputs.provider }}
+          OCTO_REAL_REGION: ${{ inputs.region }}
+          OCTO_REAL_KEY: ${{ secrets[format('{0}_KEY', inputs.provider)] }}
+          OCTO_REAL_SECRET: ${{ secrets[format('{0}_SECRET', inputs.provider)] }}
+          OCTO_REAL_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          OCTO_REAL_JURISDICTION: ${{ inputs.jurisdiction }}
+        run: cd backend && go test -tags realprovider -count=1 -v -timeout 20m ./internal/itest/...

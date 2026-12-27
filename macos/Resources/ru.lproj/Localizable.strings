@@ -1,0 +1,2451 @@
+/* AppModel.swift */
+"Not Everything Was Uploaded" = "Загружено не всё";
+
+/* AppModel.swift */
+"Download" = "Скачать";
+
+/* AppModel.swift */
+"Not Everything Was Downloaded" = "Скачано не всё";
+
+/* AppModel.swift */
+"Cannot Move Here" = "Сюда переместить нельзя";
+
+/* AppModel.swift */
+"Cannot Copy Here" = "Сюда скопировать нельзя";
+
+/* AppModel.swift */
+"Not Everything Was Deleted" = "Удалено не всё";
+
+/* AppModel.swift */
+"The deletion was stopped." = "Удаление остановлено.";
+
+/* AppModel.swift */
+"Deletion Stopped" = "Удаление остановлено";
+
+/* BackendTexts.swift: A capability */
+"Buckets and objects" = "Бакеты и объекты";
+
+/* BackendTexts.swift: A capability */
+"Browsing" = "Просмотр";
+
+/* BackendTexts.swift: A capability */
+"Uploads and downloads" = "Загрузка и скачивание";
+
+/* BackendTexts.swift: A capability */
+"Copying and moving on the server" = "Копирование и перемещение на сервере";
+
+/* BackendTexts.swift: A capability */
+"Moving within the storage" = "Перемещение внутри хранилища";
+
+/* BackendTexts.swift: A capability */
+"Replacing existing files" = "Замена существующих файлов";
+
+/* BackendTexts.swift: A capability */
+"Deleting folders with their contents" = "Удаление папок вместе с содержимым";
+
+/* BackendTexts.swift: A capability */
+"Synchronization" = "Синхронизация";
+
+/* BackendTexts.swift: A capability */
+"Own keys (SSE-C) in sync jobs" = "Собственные ключи (SSE-C) в заданиях синхронизации";
+
+/* BackendTexts.swift: A capability */
+"Versioning" = "Versioning";
+
+/* BackendTexts.swift: A capability */
+"Delete markers" = "Delete Markers";
+
+/* BackendTexts.swift: A capability */
+"Object Lock" = "Object Lock";
+
+/* BackendTexts.swift: A capability */
+"Lifecycle" = "Lifecycle";
+
+/* BackendTexts.swift: A capability */
+"Bucket policies" = "Bucket Policies";
+
+/* BackendTexts.swift: A capability */
+"Unfinished uploads" = "Незавершённые загрузки";
+
+/* BackendTexts.swift: A capability */
+"Storage classes" = "Storage classes";
+
+/* BackendTexts.swift: A capability */
+"Encryption with own keys (SSE-C)" = "Шифрование своими ключами (SSE-C)";
+
+/* BackendTexts.swift: Capability status */
+"Yes" = "Да";
+
+/* BackendTexts.swift: Capability status */
+"Partly" = "Частично";
+
+/* BackendTexts.swift: Capability status */
+"Off in the bucket settings" = "Выключено в настройках бакета";
+
+/* BackendTexts.swift: Capability status */
+"No" = "Нет";
+
+/* BackendTexts.swift: Capability status */
+"Unknown" = "Неизвестно";
+
+/* BackendTexts.swift: Capability note */
+"the server answered NotImplemented" = "сервер ответил NotImplemented";
+
+/* BackendTexts.swift: Capability note */
+"the server refused a request with a customer key" = "сервер отклонил запрос с ключом клиента";
+
+/* BackendTexts.swift: Capability note */
+"the bucket's encryption settings block customer keys; allow SSE-C in its default encryption settings" = "настройки шифрования бакета запрещают пользовательские ключи; разрешите SSE-C в его настройках шифрования по умолчанию";
+
+/* BackendTexts.swift: Capability note */
+"blocked by default on new buckets; allow it in the bucket encryption settings" = "на новых бакетах запрещено по умолчанию; разрешите в настройках шифрования бакета";
+
+/* BackendTexts.swift: Capability note */
+"only over HTTPS" = "только по HTTPS";
+
+/* BackendTexts.swift: Capability note */
+"empty files and folders are stored unencrypted" = "пустые файлы и папки хранятся без шифрования";
+
+/* BackendTexts.swift: Capability note */
+"repeated deletes do not stack markers" = "повторные удаления не добавляют новые маркеры";
+
+/* BackendTexts.swift: Capability note */
+"the provider calls them hide markers" = "у провайдера они называются hide markers";
+
+/* BackendTexts.swift: Capability note */
+"always on; cannot be suspended" = "включено всегда, приостановить нельзя";
+
+/* BackendTexts.swift: Capability note */
+"bucket locks are configured outside the S3 API" = "блокировки бакетов настраиваются вне S3 API";
+
+/* BackendTexts.swift: Capability note */
+"aborting incomplete uploads is not supported" = "нельзя автоматически прерывать незавершённые загрузки";
+
+/* BackendTexts.swift: Capability note */
+"a subset of rule types" = "только часть типов правил";
+
+/* BackendTexts.swift: Capability note */
+"expiration and aborting uploads" = "удаление по сроку и прерывание загрузок";
+
+/* BackendTexts.swift: Capability note */
+"lifecycle rules are set outside the S3 API (web UI or native API)" = "правила Lifecycle задаются вне S3 API (в веб-интерфейсе или через собственный API)";
+
+/* BackendTexts.swift: Capability note */
+"a subset of conditions" = "только часть условий";
+
+/* BackendTexts.swift: Capability note */
+"access is managed with API tokens" = "доступом управляют API-токены";
+
+/* BackendTexts.swift: Capability note */
+"not available for this kind of storage in this version" = "для этого вида хранилища в этой версии недоступно";
+
+/* BackendTexts.swift: Capability note */
+"does not apply to this kind of storage" = "к этому виду хранилища не относится";
+
+/* BackendTexts.swift: Capability note */
+"a move does not replace existing files: those are reported and stay where they are" = "перемещение не заменяет существующие файлы: они попадут в отчёт и останутся на месте";
+
+/* BackendTexts.swift: Capability note */
+"existing files are not written over: those are reported and stay as they are" = "существующие файлы не перезаписываются: они попадут в отчёт и останутся как есть";
+
+/* BackendTexts.swift: Capability note */
+"only empty folders can be deleted" = "удалять можно только пустые папки";
+
+/* BackendTexts.swift: Capability note */
+"copies pass through this computer: the server has no copy command" = "копии проходят через этот компьютер: у сервера нет команды копирования";
+
+/* BackendTexts.swift: Capability note */
+"the job runner can forward customer keys on a redirect; use the file browser to copy, upload or download encrypted objects" = "исполнитель заданий может пересылать ключи шифрования при перенаправлении; копируйте, загружайте и скачивайте зашифрованные объекты через файловый браузер";
+
+/* BackendTexts.swift: Capability note */
+"this bucket has or had versioning: a move would leave the history of each object behind; copy instead and delete the originals yourself" = "в этом бакете включено или было включено версионирование: перемещение оставило бы историю каждого объекта; скопируйте объекты, а оригиналы удалите сами";
+
+/* BackendTexts.swift: Capability note */
+"the provider cannot delete the original only if it is still the object copied, so a move could delete newer data; copy instead and delete the originals yourself" = "провайдер не умеет удалять оригинал только при условии, что это всё ещё скопированный объект, поэтому перемещение могло бы удалить более новые данные; скопируйте объекты и удалите оригиналы сами";
+
+/* BackendTexts.swift: Capability note */
+"a subset of storage classes" = "только часть классов хранения";
+
+/* BackendTexts.swift: Capability note; the argument lists storage classes */
+"only %@" = "только %@";
+
+/* BackendTexts.swift: A provider */
+"Other S3-compatible" = "Другой S3-совместимый";
+
+/* BackendTexts.swift: Provider hint */
+"All AWS regions" = "Все регионы AWS";
+
+/* BackendTexts.swift: Provider hint */
+"Account ID + API token" = "Account ID + API-токен";
+
+/* BackendTexts.swift: Provider hint */
+"S3-compatible API" = "S3-совместимый API";
+
+/* BackendTexts.swift: Provider hint */
+"Self-hosted server" = "Свой сервер";
+
+/* BackendTexts.swift: Provider hint */
+"Any endpoint" = "Произвольный endpoint";
+
+/* BackendTexts.swift: Field label */
+"Region" = "Регион";
+
+/* BackendTexts.swift: Field label */
+"Endpoint" = "Endpoint";
+
+/* BackendTexts.swift */
+"Filled in from the region." = "Заполнен автоматически по региону.";
+
+/* BackendTexts.swift: Button */
+"Edit the endpoint by hand" = "Изменить endpoint вручную";
+
+/* BackendTexts.swift: Placeholder */
+"Default for the region" = "По умолчанию для региона";
+
+/* BackendTexts.swift: Section title */
+"Access Keys" = "Ключи доступа";
+
+/* BackendTexts.swift: Field label */
+"Access Key ID" = "Access Key ID";
+
+/* BackendTexts.swift: Field label */
+"Secret Access Key" = "Secret Access Key";
+
+/* BackendTexts.swift: Checkbox */
+"Advanced: session token, addressing, TLS" = "Дополнительно: Session Token, адресация, TLS";
+
+/* BackendTexts.swift: Field label */
+"Session Token" = "Session Token";
+
+/* BackendTexts.swift: Placeholder */
+"Only for temporary credentials" = "Только для временных ключей";
+
+/* BackendTexts.swift: Checkbox */
+"Remove the stored session token" = "Удалить сохранённый Session Token";
+
+/* BackendTexts.swift: Checkbox */
+"Path-style addressing (endpoint/bucket/key)" = "Path-style адресация (endpoint/bucket/key)";
+
+/* BackendTexts.swift: Field label */
+"Custom CA (PEM)" = "Свой CA (PEM)";
+
+/* BackendTexts.swift: Checkbox */
+"Do not verify the TLS certificate" = "Не проверять TLS-сертификат";
+
+/* BackendTexts.swift */
+"Anyone between you and the server could read or change your data. Prefer adding the server's CA certificate instead." = "Любой посредник между вами и сервером сможет читать и менять ваши данные. Лучше добавьте CA-сертификат сервера.";
+
+/* BackendTexts.swift: Field label */
+"Account ID" = "Account ID";
+
+/* BackendTexts.swift: Field label */
+"Jurisdiction" = "Юрисдикция";
+
+/* BackendTexts.swift */
+"Filled in from the account ID." = "Заполнен автоматически по Account ID.";
+
+/* BackendTexts.swift: A provider */
+"Test folder" = "Тестовая папка";
+
+/* BackendTexts.swift: Provider hint */
+"A local folder (debug only)" = "Локальная папка (только для отладки)";
+
+/* BackendTexts.swift: Field label */
+"Folder" = "Папка";
+
+/* BackendTexts.swift: Field label */
+"Token (optional)" = "Токен (необязательно)";
+
+/* BackendTexts.swift: A provider */
+"Test folder with paths" = "Тестовая папка с путями";
+
+/* BackendTexts.swift: Provider hint */
+"A local folder to browse, transfer and sync (debug only)" = "Локальная папка для просмотра, передач и синхронизации (только для отладки)";
+
+/* BackendTexts.swift: Field label */
+"Key (optional)" = "Ключ (необязательно)";
+
+/* BackendTexts.swift: Button */
+"From file…" = "Из файла…";
+
+/* BackendTexts.swift: Checkbox */
+"Remove the stored key" = "Удалить сохранённый ключ";
+
+/* BackendTexts.swift: A provider */
+"Test folder with an identity" = "Тестовая папка с удостоверением";
+
+/* BackendTexts.swift: Provider hint */
+"A local folder whose identity is trusted on first use (debug only)" = "Локальная папка, удостоверению которой доверяют при первом подключении (только для отладки)";
+
+/* BackendTexts.swift: Field label */
+"Server identity" = "Удостоверение сервера";
+
+/* BackendTexts.swift: Button */
+"Forget the identity" = "Забыть удостоверение";
+
+/* BackendTexts.swift: A provider */
+"Test folder with a sign-in" = "Тестовая папка со входом";
+
+/* BackendTexts.swift: Provider hint */
+"A local folder reached by signing in to a fake service (debug only)" = "Локальная папка, доступ к которой даёт вход в поддельный сервис (только для отладки)";
+
+/* BackendTexts.swift: Field label */
+"Account" = "Аккаунт";
+
+/* BackendTexts.swift: Button */
+"Sign In…" = "Войти…";
+
+/* BackendTexts.swift: A provider */
+"FTP server" = "FTP-сервер";
+
+/* BackendTexts.swift: Provider hint */
+"FTP or FTPS" = "FTP или FTPS";
+
+/* BackendTexts.swift: Field label */
+"Server" = "Сервер";
+
+/* BackendTexts.swift: Field label */
+"Encryption" = "Шифрование";
+
+/* BackendTexts.swift: An encryption choice */
+"TLS after connecting (explicit FTPS)" = "TLS после подключения (явный FTPS)";
+
+/* BackendTexts.swift: An encryption choice */
+"TLS from the start (implicit FTPS)" = "TLS с самого начала (неявный FTPS)";
+
+/* BackendTexts.swift: An encryption choice */
+"None (plain FTP, password sent in the clear)" = "Нет (обычный FTP, пароль передаётся открытым текстом)";
+
+/* BackendTexts.swift: Field label */
+"Port" = "Порт";
+
+/* BackendTexts.swift: Field label */
+"User" = "Пользователь";
+
+/* BackendTexts.swift: Field label */
+"Password" = "Пароль";
+
+/* BackendTexts.swift: Field label */
+"Folder on the server" = "Папка на сервере";
+
+/* BackendTexts.swift: Field label */
+"CA certificate (PEM, optional)" = "Сертификат УЦ (PEM, необязательно)";
+
+/* BackendTexts.swift: Checkbox */
+"Do not verify the TLS certificate (insecure)" = "Не проверять сертификат TLS (небезопасно)";
+
+/* BackendTexts.swift: A provider */
+"SFTP server" = "SFTP-сервер";
+
+/* BackendTexts.swift: Provider hint */
+"Files over SSH" = "Файлы по SSH";
+
+/* BackendTexts.swift: Checkbox */
+"Remove the stored password" = "Удалить сохранённый пароль";
+
+/* BackendTexts.swift: Field label */
+"Private key" = "Закрытый ключ";
+
+/* BackendTexts.swift: Field label */
+"Passphrase of the key" = "Пароль ключа";
+
+/* BackendTexts.swift: Checkbox */
+"Remove the stored passphrase" = "Удалить сохранённый пароль ключа";
+
+/* BackendTexts.swift: Field label */
+"Host key" = "Ключ сервера";
+
+/* BackendTexts.swift: Button */
+"Forget the host key" = "Забыть ключ сервера";
+
+/* BackendTexts.swift */
+"Octobucket is locked. Unlock it to continue." = "Octobucket заблокирован. Разблокируйте его, чтобы продолжить.";
+
+/* BackendTexts.swift */
+"You were not authenticated: the check was canceled or the password was wrong." = "Проверка не пройдена: её отменили или пароль неверный.";
+
+/* BackendTexts.swift */
+"The system is already asking for your password. Answer that dialog." = "Система уже запрашивает пароль. Ответьте в том окне.";
+
+/* BackendTexts.swift */
+"The system cannot ask for your password: no authentication dialog is running in this session." = "Система не может запросить пароль: в этом сеансе не запущен агент аутентификации.";
+
+/* BackendTexts.swift */
+"The system can check your password: unlock Octobucket instead of turning the lock off." = "Система может проверить пароль: разблокируйте Octobucket, а не отключайте блокировку.";
+
+/* BackendTexts.swift */
+"The application lock is turned off." = "Блокировка приложения выключена.";
+
+/* BackendTexts.swift */
+"The bucket refuses SSE-C: its encryption settings block customer-provided keys. Allow SSE-C in the default encryption settings of the bucket." = "Бакет не принимает SSE-C: его настройки шифрования запрещают пользовательские ключи. Разрешите SSE-C в настройках шифрования бакета по умолчанию.";
+
+/* BackendTexts.swift */
+"This connection is not to S3 storage." = "Это подключение не к хранилищу S3.";
+
+/* BackendTexts.swift */
+"This connection does not support: %@." = "Это подключение не поддерживает: %@.";
+
+/* BackendTexts.swift */
+"This connection does not support this." = "Это подключение этого не поддерживает.";
+
+/* BackendTexts.swift */
+"The bucket does not exist." = "Бакет не существует.";
+
+/* BackendTexts.swift */
+"A bucket with this name already exists in this account. It was not created again; choose another name." = "Бакет с таким именем уже есть в этом аккаунте. Заново он не создан; выберите другое имя.";
+
+/* BackendTexts.swift */
+"The provider answered that the bucket was created, but does not show Object Lock enabled on it: a bucket with this name may already have existed in this account. Do not rely on Object Lock for it; check its settings." = "Провайдер ответил, что бакет создан, но не показывает включённый Object Lock: возможно, бакет с таким именем уже был в этом аккаунте. Не полагайтесь на Object Lock для него; проверьте его настройки.";
+
+/* BackendTexts.swift */
+"The bucket was not deleted: it is not empty. Objects may have been written into it meanwhile, or the provider still lists objects it has just deleted." = "Бакет не удалён: он не пуст. Возможно, в него что-то записали за это время или провайдер ещё показывает только что удалённые объекты.";
+
+/* BackendTexts.swift */
+"The bucket was not deleted: the provider reports another operation on it in progress. Try again in a moment." = "Бакет не удалён: провайдер сообщает, что с ним сейчас выполняется другая операция. Попробуйте ещё раз чуть позже.";
+
+/* BackendTexts.swift */
+"The provider answered that the bucket does not exist, but did not confirm it: the bucket and its data may still be there. Refresh the bucket list in a few minutes and check before trying again." = "Провайдер ответил, что бакета не существует, но не подтвердил это: бакет и его данные, возможно, ещё на месте. Обновите список бакетов через несколько минут и проверьте, прежде чем пробовать снова.";
+
+/* BackendTexts.swift */
+"The storage accepted the write, but did not confirm that the object now there is the one written with your encryption key. The object may exist: check it before writing it again." = "Хранилище приняло запись, но не подтвердило, что объект в нём — тот, что записан вашим ключом шифрования. Объект может существовать: проверьте его, прежде чем записывать снова.";
+
+/* BackendTexts.swift */
+"The provider has been emptying this bucket since %@ and would delete anything written into it, so nothing is written there. Stop the emptying first (Bucket Settings → Lifecycle)." = "Провайдер очищает этот бакет с %@ и удалил бы всё, что в него записано, поэтому запись в него запрещена. Сначала остановите очистку (Настройки бакета → Lifecycle).";
+
+/* BackendTexts.swift */
+"The provider is emptying this bucket and would delete anything written into it, so nothing is written there. Stop the emptying first (Bucket Settings → Lifecycle)." = "Провайдер очищает этот бакет и удалил бы всё, что в него записано, поэтому запись в него запрещена. Сначала остановите очистку (Настройки бакета → Lifecycle).";
+
+/* BackendTexts.swift: The argument is a job name */
+"the job “%@”" = "задание «%@»";
+
+/* BackendTexts.swift */
+"The emptying was not scheduled: this application is still writing into the bucket, and the provider would delete it. Wait until that has finished, or cancel it, then try again." = "Очистка не запланирована: приложение ещё записывает в бакет, а провайдер удалил бы записанное. Дождитесь завершения или отмените запись, затем попробуйте снова.";
+
+/* BackendTexts.swift: The argument lists what writes, e.g. 2 uploads, the job “nightly” */
+"The emptying was not scheduled: this application is still writing into the bucket (%@), and the provider would delete it. Wait until that has finished, or cancel it, then try again." = "Очистка не запланирована: приложение ещё записывает в бакет (%@), а провайдер удалил бы записанное. Дождитесь завершения или отмените запись, затем попробуйте снова.";
+
+/* BackendTexts.swift */
+"Could not check whether the provider is emptying this bucket, so nothing was written: %@. Try again." = "Не удалось проверить, очищает ли провайдер этот бакет, поэтому ничего не записано: %@. Попробуйте ещё раз.";
+
+/* BackendTexts.swift */
+"Could not check whether the provider is emptying this bucket, so nothing was written. Try again." = "Не удалось проверить, очищает ли провайдер этот бакет, поэтому ничего не записано. Попробуйте ещё раз.";
+
+/* BackendTexts.swift */
+"Enter a name." = "Введите имя.";
+
+/* BackendTexts.swift: The argument says what the settings expose */
+"Not saved: confirm first that you want to save the connection like this. %@" = "Не сохранено: сначала подтвердите, что хотите сохранить подключение так. %@";
+
+/* BackendTexts.swift */
+"Not saved: confirm the warning first." = "Не сохранено: сначала подтвердите предупреждение.";
+
+/* BackendTexts.swift */
+"The connection was removed, but its credentials could not be deleted from the system keyring. Remove them there by hand if needed." = "Подключение удалено, но его учётные данные не удалось удалить из системного хранилища паролей. При необходимости удалите их там вручную.";
+
+/* BackendTexts.swift */
+"Choose a provider." = "Выберите провайдера.";
+
+/* BackendTexts.swift */
+"Enter the endpoint." = "Укажите endpoint.";
+
+/* BackendTexts.swift */
+"Enter an http:// or https:// URL." = "Введите адрес вида http:// или https://.";
+
+/* BackendTexts.swift */
+"No endpoint can be made from these values. Check them, or enter the endpoint by hand." = "Из этих значений не получается endpoint. Проверьте их или введите endpoint вручную.";
+
+/* BackendTexts.swift */
+"The region becomes part of the server address: use only lower-case letters, digits and hyphens, as in eu-central-1." = "Регион становится частью адреса сервера: используйте только строчные латинские буквы, цифры и дефисы, например eu-central-1.";
+
+/* BackendTexts.swift */
+"This value becomes part of the server address: use only lower-case letters, digits and hyphens." = "Это значение становится частью адреса сервера: используйте только строчные латинские буквы, цифры и дефисы.";
+
+/* BackendTexts.swift */
+"An account ID is 32 characters: digits 0–9 and letters a–f." = "Account ID — это 32 символа: цифры 0–9 и буквы a–f.";
+
+/* BackendTexts.swift */
+"Enter the access key ID." = "Укажите Access Key ID.";
+
+/* BackendTexts.swift */
+"Enter the secret access key." = "Укажите Secret Access Key.";
+
+/* BackendTexts.swift */
+"Enter a value." = "Укажите значение.";
+
+/* BackendTexts.swift */
+"Choose one of the offered values." = "Выберите одно из предложенных значений.";
+
+/* BackendTexts.swift */
+"The CA certificate is not a valid PEM certificate." = "Сертификат УЦ не является корректным сертификатом PEM.";
+
+/* BackendTexts.swift */
+"Choose a folder." = "Выберите папку.";
+
+/* BackendTexts.swift */
+"Enter an absolute path." = "Введите абсолютный путь.";
+
+/* BackendTexts.swift */
+"The folder does not exist." = "Папка не существует.";
+
+/* BackendTexts.swift */
+"This is not a folder." = "Это не папка.";
+
+/* BackendTexts.swift */
+"The folder of the connection must not contain \"..\"." = "В папке подключения не должно быть \"..\".";
+
+/* BackendTexts.swift */
+"This folder or a folder in it may be a link to another folder: the server shows links as folders, so nothing was deleted or copied through it." = "Эта папка или папка в ней может быть ссылкой на другую папку: сервер показывает ссылки как папки, поэтому через неё ничего не удалено и не скопировано.";
+
+/* BackendTexts.swift */
+"The key is not PEM text." = "Ключ — не текст PEM.";
+
+/* BackendTexts.swift */
+"Cannot read the file %@." = "Не удаётся прочитать файл %@.";
+
+/* BackendTexts.swift */
+"Cannot read the file." = "Не удаётся прочитать файл.";
+
+/* BackendTexts.swift */
+"The file is larger than %@." = "Файл больше %@.";
+
+/* BackendTexts.swift */
+"The file is too large." = "Файл слишком большой.";
+
+/* BackendTexts.swift */
+"The file is empty." = "Файл пустой.";
+
+/* BackendTexts.swift */
+"The server presented an identity this connection does not trust yet. Compare its fingerprint with the one the server's administrator gives you; to trust it, test the connection in its settings." = "Сервер предъявил удостоверение, которому это подключение ещё не доверяет. Сравните его отпечаток с тем, что сообщает администратор сервера; чтобы доверять ему, проверьте подключение в его настройках.";
+
+/* BackendTexts.swift */
+"The server presented another identity than the trusted one (trusted: %@, presented: %@). Someone may be intercepting the connection. If the server really changed, forget the trusted identity in the connection settings and test the connection again." = "Сервер предъявил не то удостоверение, которому доверяют (доверенное: %@, предъявленное: %@). Возможно, кто-то перехватывает подключение. Если сервер действительно изменился, забудьте доверенное удостоверение в настройках подключения и проверьте подключение снова.";
+
+/* BackendTexts.swift */
+"The server presented another identity than the trusted one. Someone may be intercepting the connection." = "Сервер предъявил не то удостоверение, которому доверяют. Возможно, кто-то перехватывает подключение.";
+
+/* BackendTexts.swift */
+"The trusted identity cannot be read. Forget it and test the connection again." = "Доверенное удостоверение не читается. Забудьте его и проверьте подключение снова.";
+
+/* BackendTexts.swift */
+"Sign in to the service." = "Войдите в сервис.";
+
+/* BackendTexts.swift */
+"The sign-in is no longer valid (it expired, or the application was restarted). Sign in again." = "Вход больше не действителен (истёк срок или приложение перезапускалось). Войдите снова.";
+
+/* BackendTexts.swift */
+"Access was refused on the page of the service." = "На странице сервиса в доступе отказано.";
+
+/* BackendTexts.swift */
+"The sign-in was not finished in time. Sign in again." = "Вход не был завершён вовремя. Войдите снова.";
+
+/* BackendTexts.swift */
+"The service refused the sign-in: %@" = "Сервис отклонил вход: %@";
+
+/* BackendTexts.swift */
+"The service refused the sign-in." = "Сервис отклонил вход.";
+
+/* BackendTexts.swift */
+"The service no longer accepts the sign-in of this connection. Edit the connection and sign in again." = "Сервис больше не принимает вход этого подключения. Откройте настройки подключения и войдите снова.";
+
+/* BackendTexts.swift */
+"Enter a folder name." = "Введите имя папки.";
+
+/* BackendTexts.swift */
+"A folder name cannot contain \"/\". Create the folders one at a time." = "Имя папки не может содержать «/». Создавайте папки по одной.";
+
+/* BackendTexts.swift */
+"This storage cannot keep this name as it is: avoid \".\" and \"..\" as names, backslashes on servers with paths, and control characters." = "Хранилище не может сохранить такое имя как есть: не используйте имена «.» и «..», обратную косую черту на серверах с путями и управляющие символы.";
+
+/* BackendTexts.swift */
+"Enter the server." = "Укажите сервер.";
+
+/* BackendTexts.swift */
+"Enter a host name or IP address, without a scheme such as sftp:// and without a port or path." = "Укажите имя хоста или IP-адрес — без схемы вроде sftp://, порта и пути.";
+
+/* BackendTexts.swift */
+"Enter a valid port number." = "Укажите правильный номер порта.";
+
+/* BackendTexts.swift */
+"Choose an encryption from the list." = "Выберите шифрование из списка.";
+
+/* BackendTexts.swift */
+"Enter the user." = "Укажите пользователя.";
+
+/* BackendTexts.swift */
+"Enter a password or a private key." = "Укажите пароль или закрытый ключ.";
+
+/* BackendTexts.swift */
+"This is not a private key in a format SSH reads (OpenSSH or PEM)." = "Это не закрытый ключ в формате, который понимает SSH (OpenSSH или PEM).";
+
+/* BackendTexts.swift */
+"The private key is encrypted: enter its passphrase." = "Закрытый ключ зашифрован: укажите его пароль.";
+
+/* BackendTexts.swift */
+"The passphrase does not decrypt the private key." = "Пароль не подходит к закрытому ключу.";
+
+/* BackendTexts.swift */
+"The account has reached a daily cap of the storage provider (downloads or requests), so the request was refused. Raise the cap in the account settings of the provider (Caps & Alerts) or wait until it resets." = "Аккаунт достиг дневного лимита провайдера хранилища (скачивания или запросы), поэтому запрос отклонён. Поднимите лимит в настройках аккаунта у провайдера (Caps & Alerts) или дождитесь его сброса.";
+
+/* BackendTexts.swift */
+"The storage does not take this key ID for its S3 API. A master key does not work there: create an application key and enter its key ID and secret." = "Хранилище не принимает этот ID ключа для своего S3 API. Мастер-ключ там не работает: создайте ключ приложения и введите его ID и секрет.";
+
+/* BackendTexts.swift */
+"Names ending in -<account ID>-<region>-an belong to the account's own namespace, and this one was not accepted as such. Check that the account ID and region in the name are those of this connection." = "Имена, оканчивающиеся на -<ID аккаунта>-<регион>-an, относятся к собственному пространству имён аккаунта, но это имя не было принято как такое. Проверьте, что ID аккаунта и регион в имени — от этого подключения.";
+
+/* BackendTexts.swift */
+"The name is too short or too long." = "Имя слишком короткое или слишком длинное.";
+
+/* BackendTexts.swift */
+"Lowercase letters, digits, dots and hyphens; start and end with a letter or digit." = "Строчные латинские буквы, цифры, точки и дефисы; начинаться и заканчиваться буквой или цифрой.";
+
+/* BackendTexts.swift */
+"Dots and hyphens cannot be next to each other." = "Точки и дефисы не могут стоять рядом.";
+
+/* BackendTexts.swift */
+"Must not look like an IP address." = "Имя не должно быть похоже на IP-адрес.";
+
+/* BackendTexts.swift */
+"The provider reserves names that begin or end like this." = "Провайдер резервирует имена с таким началом или концом.";
+
+/* BackendTexts.swift */
+"A rule needs an ID." = "У правила должен быть ID.";
+
+/* BackendTexts.swift */
+"The rule ID is too long." = "ID правила слишком длинный.";
+
+/* BackendTexts.swift */
+"Two rules have the same ID." = "У двух правил одинаковый ID.";
+
+/* BackendTexts.swift */
+"Numbers of days and versions cannot be negative." = "Число дней и версий не может быть отрицательным.";
+
+/* BackendTexts.swift */
+"More days than the provider allows." = "Больше дней, чем допускает провайдер.";
+
+/* BackendTexts.swift */
+"More versions to keep than the provider allows." = "Больше сохраняемых версий, чем допускает провайдер.";
+
+/* BackendTexts.swift */
+"Deleting objects and removing delete markers cannot be combined in one rule." = "Удаление объектов и удаление Delete Marker’ов нельзя совмещать в одном правиле.";
+
+/* BackendTexts.swift */
+"Keeping the newest old versions needs a number of days after which old versions are deleted." = "Чтобы сохранять новейшие старые версии, укажите, через сколько дней удалять старые версии.";
+
+/* BackendTexts.swift */
+"Aborting unfinished uploads cannot be limited to tags." = "Прерывание незавершённых загрузок нельзя ограничить тегами.";
+
+/* BackendTexts.swift */
+"Choose at least one action." = "Выберите хотя бы одно действие.";
+
+/* BackendTexts.swift */
+"Enter one key=value per line, with a nonempty, unique key." = "Введите по одной паре ключ=значение на строку. Ключи должны быть непустыми и не должны повторяться.";
+
+/* BackendTexts.swift */
+"This provider cannot limit lifecycle rules to tags." = "Этот провайдер не умеет ограничивать правила Lifecycle тегами.";
+
+/* BackendTexts.swift */
+"This provider keeps no old versions or delete markers." = "Этот провайдер не хранит старые версии и маркеры удаления.";
+
+/* BackendTexts.swift */
+"This provider cannot abort unfinished uploads." = "Этот провайдер не умеет прерывать незавершённые загрузки.";
+
+/* BackendTexts.swift */
+"This provider cannot suspend versioning." = "Этот провайдер не умеет приостанавливать версионирование.";
+
+/* BackendTexts.swift */
+"Enter a policy." = "Введите политику.";
+
+/* BackendTexts.swift */
+"The policy is not valid JSON." = "Политика — некорректный JSON.";
+
+/* BackendTexts.swift */
+"A policy is a JSON object: { … }." = "Политика — это JSON-объект: { … }.";
+
+/* BackendTexts.swift */
+"There is more text after the end of the policy." = "После конца политики есть лишний текст.";
+
+/* BackendTexts.swift */
+"The policy needs a \"Statement\"." = "В политике нужен «Statement».";
+
+/* BackendTexts.swift */
+"The \"Statement\" list is empty: add at least one statement." = "Список «Statement» пуст: добавьте хотя бы одно правило.";
+
+/* BackendTexts.swift */
+"\"Statement\" must be an object or a list of objects." = "«Statement» должен быть объектом или списком объектов.";
+
+/* BackendTexts.swift */
+"The server rejected the policy: %@" = "Сервер отклонил политику: %@";
+
+/* BackendTexts.swift */
+"The server rejected the policy." = "Сервер отклонил политику.";
+
+/* BackendTexts.swift */
+"Not saved: what this policy does was not confirmed for this text. Check the warnings and save again." = "Не сохранено: то, что делает эта политика, не было подтверждено для этого текста. Проверьте предупреждения и сохраните снова.";
+
+/* BackendTexts.swift: Arguments: statement, who, actions */
+"Statement “%@” denies %@ changing or removing this policy (%@). If that includes you, you cannot undo it here: on AWS only the account's root user can then remove the policy." = "Утверждение «%@» запрещает %@ изменять и удалять эту политику (%@). Если это касается и вас, отменить это здесь будет нельзя: в AWS такую политику сможет удалить только root-пользователь аккаунта.";
+
+/* BackendTexts.swift: Arguments: statement, who, actions */
+"Statement “%@” may deny %@ changing or removing this policy (%@), depending on its condition. Where it applies to you, you cannot undo it here: on AWS only the account's root user can then remove the policy." = "Утверждение «%@» может, в зависимости от условия, запретить %@ изменять и удалять эту политику (%@). Там, где оно касается вас, отменить это здесь будет нельзя: в AWS такую политику сможет удалить только root-пользователь аккаунта.";
+
+/* BackendTexts.swift: Arguments: statement, who, actions */
+"Statement “%@” denies %@ these actions on this bucket: %@." = "Утверждение «%@» запрещает %@ эти действия в этом бакете: %@.";
+
+/* BackendTexts.swift: Arguments: statement, who, actions */
+"Statement “%@” may deny %@ these actions on this bucket, depending on its condition: %@." = "Утверждение «%@» может, в зависимости от условия, запретить %@ эти действия в этом бакете: %@.";
+
+/* BackendTexts.swift: Arguments: statement, who, actions, resources */
+"Statement “%@” lets %@ do this without signing in: %@ on %@." = "Утверждение «%@» разрешает %@ без входа: %@ для %@.";
+
+/* BackendTexts.swift: Arguments: statement, who, actions, resources */
+"Statement “%@” may let %@ do this without signing in, depending on its condition: %@ on %@." = "Утверждение «%@» может, в зависимости от условия, разрешить %@ без входа: %@ для %@.";
+
+/* BackendTexts.swift */
+"Not saved: the lifecycle rules were not loaded, or they changed on the server since. Reload them and make your changes again." = "Не сохранено: правила жизненного цикла не были загружены или с тех пор изменились на сервере. Загрузите их заново и повторите изменения.";
+
+/* BackendTexts.swift */
+"Not saved: the bucket policy was not loaded, or it changed on the server since. Reload it and make your changes again." = "Не сохранено: политика бакета не была загружена или с тех пор изменилась на сервере. Загрузите её заново и повторите изменения.";
+
+/* BackendTexts.swift */
+"Nothing was aborted: the unfinished uploads changed since the confirmation. Check and confirm again." = "Ничего не прервано: незавершённые загрузки изменились после подтверждения. Проверьте и подтвердите снова.";
+
+/* BackendTexts.swift */
+"The object is not deleted any more: there is nothing to restore." = "Объект больше не удалён: восстанавливать нечего.";
+
+/* BackendTexts.swift */
+"No version of the object is left, only delete markers: it cannot be restored." = "У объекта не осталось ни одной версии, только маркеры удаления: восстановить его нельзя.";
+
+/* BackendTexts.swift */
+"This version is protected by GOVERNANCE retention." = "Эта версия защищена GOVERNANCE retention.";
+
+/* BackendTexts.swift */
+"This version is protected by COMPLIANCE retention: nobody can delete it before the retention date." = "Эта версия защищена COMPLIANCE retention: до окончания срока её не сможет удалить никто.";
+
+/* BackendTexts.swift */
+"This version is under legal hold." = "На этой версии включён Legal Hold.";
+
+/* BackendTexts.swift */
+"The storage refused: %@. Whether Object Lock protects this version could not be read: %@." = "Хранилище отказало: %@. Не удалось узнать, защищает ли эту версию Object Lock: %@.";
+
+/* BackendTexts.swift */
+"The storage refused, and whether Object Lock protects this version could not be read." = "Хранилище отказало, и не удалось узнать, защищает ли эту версию Object Lock.";
+
+/* BackendTexts.swift */
+"Choose one of the offered retention modes." = "Выберите один из предложенных режимов удержания.";
+
+/* BackendTexts.swift */
+"Enter how long to retain: a number of days or years greater than zero." = "Укажите срок удержания: число дней или лет больше нуля.";
+
+/* BackendTexts.swift */
+"The retention date must be in the future." = "Дата окончания удержания должна быть в будущем.";
+
+/* BackendTexts.swift */
+"The retention is longer than the provider allows." = "Удержание дольше, чем позволяет провайдер.";
+
+/* BackendTexts.swift */
+"The default retention is longer than the provider allows." = "Удержание по умолчанию дольше, чем позволяет провайдер.";
+
+/* BackendTexts.swift */
+"This retention cannot be shortened by anyone. It can only be extended." = "Это удержание никто не может сократить. Его можно только продлить.";
+
+/* BackendTexts.swift */
+"This retention cannot be changed to another mode or removed by anyone." = "Никто не может сменить режим этого удержания или снять его.";
+
+/* BackendTexts.swift */
+"Shortening or removing this retention needs the bypass of governance retention." = "Чтобы сократить или снять это удержание, нужен обход удержания GOVERNANCE.";
+
+/* BackendTexts.swift */
+"Nobody can undo this retention: confirm it first." = "Это удержание никто не сможет отменить: сначала подтвердите его.";
+
+/* BackendTexts.swift */
+"Not saved: the retention is not the one you confirmed (it was changed, or confirmed too long ago). Check the date and confirm again." = "Не сохранено: удержание не то, которое вы подтвердили (его изменили или подтвердили слишком давно). Проверьте дату и подтвердите ещё раз.";
+
+/* BackendTexts.swift */
+"Choose to synchronize, copy or move." = "Выберите синхронизацию, копирование или перемещение.";
+
+/* BackendTexts.swift */
+"Choose a folder or a bucket." = "Выберите папку или бакет.";
+
+/* BackendTexts.swift */
+"This is a file, or a file stands where the folder would be. Choose a folder." = "Это файл, или на месте папки находится файл. Выберите папку.";
+
+/* BackendTexts.swift */
+"The connection no longer exists." = "Подключения больше нет.";
+
+/* BackendTexts.swift */
+"Choose a bucket." = "Выберите бакет.";
+
+/* BackendTexts.swift */
+"The path leaves the connection's folder (it contains \"..\")." = "Путь выходит за папку соединения (в нём есть «..»).";
+
+/* BackendTexts.swift */
+"This path cannot be used as it is: remove the leading slash, empty parts (//), \".\" or \"..\" parts and control characters." = "Этот путь нельзя использовать как есть: уберите начальную косую черту, пустые части (//), части «.» и «..» и управляющие символы.";
+
+/* BackendTexts.swift */
+"This provider cannot be synchronized." = "Этот провайдер не поддерживает синхронизацию.";
+
+/* BackendTexts.swift */
+"One side must be a bucket." = "Хотя бы одна сторона должна быть бакетом.";
+
+/* BackendTexts.swift */
+"Source and destination are the same." = "Источник и назначение совпадают.";
+
+/* BackendTexts.swift */
+"Source and destination overlap. Choose another bucket or folders that are not inside each other." = "Источник и цель пересекаются. Выберите другой бакет или папки, не вложенные друг в друга.";
+
+/* BackendTexts.swift */
+"The number of parallel transfers is out of range." = "Число параллельных передач вне допустимого диапазона.";
+
+/* BackendTexts.swift */
+"The number of retries is out of range." = "Число повторов вне допустимого диапазона.";
+
+/* BackendTexts.swift */
+"The bandwidth limit is out of range." = "Ограничение скорости вне допустимого диапазона.";
+
+/* BackendTexts.swift */
+"The source folder does not exist." = "Папки-источника не существует.";
+
+/* BackendTexts.swift */
+"The delete threshold is out of range." = "Порог удалений вне допустимого диапазона.";
+
+/* BackendTexts.swift */
+"The job is already running." = "Задание уже выполняется.";
+
+/* BackendTexts.swift */
+"Run a dry run first: a sync can delete files." = "Сначала выполните Dry Run: синхронизация может удалить файлы.";
+
+/* BackendTexts.swift */
+"The dry run is outdated. Run it again: a sync can delete files." = "Dry Run устарел. Выполните его снова: синхронизация может удалить файлы.";
+
+/* BackendTexts.swift */
+"The sync would delete more files than its threshold allows. Confirm the number of deletions to start it." = "Синхронизация удалит больше файлов, чем позволяет её порог. Чтобы запустить её, подтвердите число удалений.";
+
+/* BackendTexts.swift */
+"The source has no files, so the sync would delete every file it covers in the destination. An unmounted disk or network share looks exactly like an empty folder. Check the source, then confirm the number of deletions to start it." = "В источнике нет файлов, поэтому синхронизация удалит в назначении все файлы, которые она охватывает. Неподключённый диск или сетевая папка выглядят точно так же, как пустая папка. Проверьте источник, затем подтвердите число удалений, чтобы запустить её.";
+
+/* BackendTexts.swift */
+"The sync would delete more than half of the files it covers in the destination. Confirm the number of deletions to start it." = "Синхронизация удалит больше половины файлов, которые она охватывает в назначении. Чтобы запустить её, подтвердите число удалений.";
+
+/* BackendTexts.swift */
+"Stopped: more files would have been deleted than the dry run showed. Run the dry run again." = "Остановлено: удалить пришлось бы больше файлов, чем показал Dry Run. Выполните Dry Run снова.";
+
+/* BackendTexts.swift */
+"The chosen encryption key no longer exists. Choose another one." = "Выбранного ключа шифрования больше нет. Выберите другой.";
+
+/* BackendTexts.swift */
+"The job runner can forward customer keys on a redirect. Use the file browser to copy, upload or download encrypted objects." = "Исполнитель заданий может пересылать ключи шифрования при перенаправлении. Копируйте, загружайте и скачивайте зашифрованные объекты через файловый браузер.";
+
+/* BackendTexts.swift */
+"This side cannot use an encryption key: the provider has no customer keys (SSE-C), or it is a local folder." = "Здесь ключ шифрования не применить: у провайдера нет своих ключей (SSE-C) или это локальная папка.";
+
+/* BackendTexts.swift */
+"The destination bucket encrypts new files with a key by default. Choose the key to write with." = "Бакет назначения по умолчанию шифрует новые файлы ключом. Выберите ключ записи.";
+
+/* BackendTexts.swift */
+"Checksums cannot be compared for files encrypted with a key. Turn off the checksum comparison." = "У файлов, зашифрованных ключом, нельзя сравнить контрольные суммы. Отключите сравнение по контрольной сумме.";
+
+/* BackendTexts.swift */
+"A filter pattern is invalid: check the brackets [ ] and braces { }." = "Неверный шаблон фильтра: проверьте квадратные [ ] и фигурные { } скобки.";
+
+/* BackendTexts.swift */
+"A pattern cannot end with \"/\". To match everything in a folder, write \"folder/**\"." = "Шаблон не может оканчиваться на «/». Чтобы выбрать всё в папке, напишите «папка/**».";
+
+/* BackendTexts.swift */
+"Too many patterns in a list." = "Слишком много шаблонов в списке.";
+
+/* BackendTexts.swift */
+"File sizes cannot be negative, and the minimum size cannot exceed the maximum." = "Размер файла не может быть отрицательным, а минимальный — больше максимального.";
+
+/* BackendTexts.swift */
+"File ages cannot be negative, and the minimum age cannot exceed the maximum." = "Возраст файла не может быть отрицательным, а минимальный — больше максимального.";
+
+/* BackendTexts.swift */
+"Only a sync can delete excluded files from the destination." = "Удалять исключённые файлы в назначении может только синхронизация.";
+
+/* BackendTexts.swift */
+"Some source files cannot be read with the chosen source key: they are encrypted with another key, with none, or need a key. Choose the right key, or limit the job to a folder whose files share one key." = "Часть файлов источника не открывается выбранным ключом источника: они зашифрованы другим ключом, без ключа или требуют ключ. Выберите правильный ключ или ограничьте задание папкой, где у всех файлов один ключ.";
+
+/* BackendTexts.swift */
+"Files in the destination are encrypted with a key, and the job would write without one. Choose the destination key." = "Файлы в назначении зашифрованы ключом, а задание записало бы без ключа. Выберите ключ назначения.";
+
+/* BackendTexts.swift */
+"Files in the destination are encrypted with another key: the job would leave the bucket with mixed keys. Copy into an empty bucket, or into one under the same key." = "Файлы в назначении зашифрованы другим ключом: после задания в бакете остались бы разные ключи. Копируйте в пустой бакет или в бакет с тем же ключом.";
+
+/* BackendTexts.swift */
+"%@ known to be encrypted with a customer key (SSE-C), for example “%@”. Jobs cannot read or write such files on this storage. If they were deleted or rewritten without a key, open the folder in the browser and run Check Whole Folder… → Check every object to update what the app knows. Otherwise choose another folder, or copy the files with the file browser." = "Известно, что %@ пользовательским ключом (SSE-C), например «%@». Задания не могут читать и записывать такие файлы в этом хранилище. Если файлы с тех пор удалены или перезаписаны без ключа, откройте папку в браузере и выполните «Проверить всю папку…» → «Проверить каждый объект», чтобы обновить сведения приложения. Иначе выберите другую папку или скопируйте файлы через файловый браузер.";
+
+/* BackendTexts.swift */
+"Files in this folder are known to be encrypted with a customer key (SSE-C), and jobs cannot read or write such files on this storage. If they were deleted or rewritten without a key, open the folder in the browser and run Check Whole Folder… → Check every object to update what the app knows. Otherwise choose another folder, or copy the files with the file browser." = "Известно, что файлы в этой папке зашифрованы собственным ключом (SSE-C), а задания не могут читать и записывать такие файлы в этом хранилище. Если файлы с тех пор удалены или перезаписаны без ключа, откройте папку в браузере и выполните «Проверить всю папку…» → «Проверить каждый объект», чтобы обновить сведения приложения. Иначе выберите другую папку или скопируйте файлы через файловый браузер.";
+
+/* BackendTexts.swift */
+"Some written files cannot be read with the destination key." = "Часть записанных файлов не открывается ключом назначения.";
+
+/* BackendTexts.swift */
+"A sync job reads or writes with this key. Change the job first." = "Этим ключом читает или пишет задание синхронизации. Сначала измените задание.";
+
+/* BackendTexts.swift */
+"The key was not deleted: a running or queued transfer, copy or other operation uses it, and what it writes would become unreadable. Wait until it ends or stop it, then delete the key." = "Ключ не удалён: его использует идущая или ожидающая передача, копирование или другая операция, и записанное ею стало бы нечитаемым. Дождитесь её окончания или остановите её, затем удалите ключ.";
+
+/* BackendTexts.swift */
+"A key with this name already exists." = "Ключ с таким именем уже есть.";
+
+/* BackendTexts.swift */
+"Enter the key or choose a key file." = "Введите ключ или выберите файл ключа.";
+
+/* BackendTexts.swift */
+"This is neither base64 nor hex." = "Это не base64 и не hex.";
+
+/* BackendTexts.swift */
+"The key has the wrong length. It was probably not copied whole." = "У ключа неверная длина. Похоже, он скопирован не целиком.";
+
+/* BackendTexts.swift */
+"This key is already in the vault as “%@” (fingerprint %@). There is no need to import it again." = "Этот ключ уже есть в хранилище под именем «%@» (отпечаток %@). Второй раз импортировать его не нужно.";
+
+/* BackendTexts.swift */
+"This key is already in the vault. There is no need to import it again." = "Этот ключ уже есть в хранилище. Второй раз импортировать его не нужно.";
+
+/* BackendTexts.swift */
+"The key was not deleted: known objects are encrypted with it and would become unreadable." = "Ключ не удалён: им зашифрованы известные объекты, и они стали бы нечитаемыми.";
+
+/* BackendTexts.swift */
+"This storage deletes only empty folders, and a selected folder is not empty. Delete what is in it first." = "Это хранилище удаляет только пустые папки, а выбранная папка не пуста. Сначала удалите её содержимое.";
+
+/* BackendTexts.swift */
+"Nothing is selected." = "Ничего не выбрано.";
+
+/* BackendTexts.swift */
+"The objects are already in this folder." = "Объекты уже лежат в этой папке.";
+
+/* BackendTexts.swift */
+"A folder cannot be copied into itself." = "Папку нельзя скопировать в саму себя.";
+
+/* BackendTexts.swift */
+"This connection cannot copy objects." = "Это подключение не умеет копировать объекты.";
+
+/* BackendTexts.swift */
+"Some objects would be copied onto other selected objects. Copy them in separate steps." = "Некоторые объекты легли бы поверх других выбранных объектов. Скопируйте их по отдельности.";
+
+/* BackendTexts.swift */
+"Type the folder without the leading “/”: it is counted from the root already. A folder whose name really begins with “/” can be chosen in the list instead." = "Введите папку без «/» в начале: путь и так отсчитывается от корня. Папку, имя которой действительно начинается с «/», можно выбрать в списке.";
+
+/* BackendTexts.swift */
+"The folder has an empty name between two slashes (“//”). Type each folder name once, separated by a single “/”." = "В пути к папке пустое имя между двумя косыми чертами («//»). Введите каждое имя папки один раз, разделяя их одной «/».";
+
+/* BackendTexts.swift */
+"The folder cannot contain “.” or “..” as a name. Type the path from the root without them." = "Папка не может содержать «.» или «..» в качестве имени. Введите путь от корня без них.";
+
+/* BackendTexts.swift */
+"This provider cannot move objects safely: it cannot delete an original only if it is still the object copied. Copy the objects instead and delete the originals yourself." = "Этот провайдер не может безопасно перемещать объекты: он не умеет удалять оригинал только при условии, что это всё ещё скопированный объект. Скопируйте объекты и удалите оригиналы сами.";
+
+/* BackendTexts.swift */
+"Objects cannot be moved out of a bucket that has or had versioning: deleting an original would leave its history behind. Copy the objects instead." = "Объекты нельзя перемещать из бакета, в котором включено или было включено версионирование: удаление оригинала оставило бы его историю. Скопируйте объекты.";
+
+/* BackendTexts.swift */
+"Not copied: the name of this object is not a valid file path (it has an empty, “.” or “..” part), so the file would get another name. Rename the object first." = "Не скопировано: имя объекта не годится как путь к файлу (в нём есть пустая часть, «.» или «..»), и файл получил бы другое имя. Сначала переименуйте объект.";
+
+/* BackendTexts.swift */
+"Not copied: the original changed while it was being copied. Nothing was written; copy it again." = "Не скопировано: оригинал изменился во время копирования. Ничего не записано; скопируйте ещё раз.";
+
+/* BackendTexts.swift */
+"Not copied: there is no room for the object in the temporary folder of this computer. Free some disk space and copy it again." = "Не скопировано: во временной папке этого компьютера нет места для объекта. Освободите место на диске и скопируйте ещё раз.";
+
+/* BackendTexts.swift */
+"Nothing was uploaded: there is no file to upload in it." = "Ничего не загружено: здесь нет файлов для загрузки.";
+
+/* BackendTexts.swift: Arguments: a key, a list of local paths */
+"Not uploaded: these files and folders would all be stored as “%@”, one over the other: %@. Upload them one at a time, or rename them first." = "Не загружено: все эти файлы и папки были бы сохранены как «%@», одни поверх других: %@. Загрузите их по одному или сначала переименуйте.";
+
+/* BackendTexts.swift */
+"Not uploaded: the file changed after the upload was planned (it was replaced or now leads elsewhere). Check it and upload it again." = "Не загружено: файл изменился после того, как загрузка была запланирована (его заменили или он теперь ведёт в другое место). Проверьте его и загрузите снова.";
+
+/* BackendTexts.swift */
+"Nothing was downloaded: no object in the folder can be stored under its name here." = "Ничего не скачано: ни один объект папки нельзя сохранить здесь под его именем.";
+
+/* BackendTexts.swift: Who a policy statement applies to */
+"everyone, including anonymous users" = "всем, включая анонимных пользователей";
+
+/* BackendTexts.swift: Who a policy statement applies to */
+"everyone except the principals it names" = "всем, кроме названных в нём субъектов";
+
+/* BackendTexts.swift: Who a policy statement applies to */
+"the principals it names (possibly the keys of this connection)" = "названным в нём субъектам (возможно, и ключам этого подключения)";
+
+/* BackendTexts.swift: Policy resources */
+"everything" = "всего";
+
+/* BackendTexts.swift */
+"This endpoint uses plain HTTP: the access key ID, a session token, the signed requests (which can be replayed) and all your data travel unencrypted, readable and changeable by anyone on the way. Use https:// unless the server is on a network you trust." = "Этот endpoint использует обычный HTTP: Access Key ID, сессионный токен, подписанные запросы (их можно повторить) и все ваши данные передаются без шифрования — их может прочитать и изменить любой на пути. Используйте https://, если сервер не находится в сети, которой вы доверяете.";
+
+/* BackendTexts.swift */
+"The server's certificate is not verified: anyone between you and the server could read or change your data." = "Сертификат сервера не проверяется: любой, кто находится между вами и сервером, может прочитать или изменить ваши данные.";
+
+/* BackendTexts.swift */
+"Your own encryption keys (SSE-C) travel with the requests to this server, whose identity is not verified: whoever intercepts the connection gets the keys." = "Ваши собственные ключи шифрования (SSE-C) передаются вместе с запросами этому серверу, подлинность которого не проверяется: тот, кто перехватит соединение, получит ключи.";
+
+/* BackendTexts.swift: Why not uploaded / Why not copied */
+"symbolic link" = "символическая ссылка";
+
+/* BackendTexts.swift: Why not uploaded / Why not copied */
+"special file" = "специальный файл";
+
+/* BackendTexts.swift: Why not uploaded */
+"empty folder" = "пустая папка";
+
+/* BackendTexts.swift: Why not downloaded */
+"the key names no file" = "ключ не задаёт файл";
+
+/* BackendTexts.swift: Why not downloaded */
+"name not allowed here" = "имя здесь недопустимо";
+
+/* BackendTexts.swift: Why not downloaded */
+"a folder has the same name" = "есть папка с тем же именем";
+
+/* BackendTexts.swift: Why not downloaded */
+"differs from another name only in case" = "отличается от другого имени только регистром";
+
+/* BackendTexts.swift */
+"GOVERNANCE until %@: deleting it earlier needs the bypass permission." = "GOVERNANCE до %@: удалить раньше можно только с правом обхода.";
+
+/* BackendTexts.swift */
+"COMPLIANCE until %@: nobody can delete it before then." = "COMPLIANCE до %@: до этой даты её не удалит никто.";
+
+/* BackendTexts.swift */
+"Legal hold: it cannot be deleted until the hold is removed." = "Legal hold: удалить нельзя, пока его не снимут.";
+
+/* BackendTexts.swift */
+"Not protected: the retention ended on %@. It can be deleted." = "Не защищена: срок retention истёк %@. Можно удалить.";
+
+/* BackendTexts.swift */
+"Not protected: it can be deleted." = "Не защищена: можно удалить.";
+
+/* BackendTexts.swift */
+"The provider did not accept deleting current objects, so nothing is deleted automatically. Use “Delete everything now” instead." = "Провайдер не принял удаление текущих объектов, поэтому автоматически ничего не удалится. Используйте «Удалить всё сейчас».";
+
+/* BackendTexts.swift */
+"The provider does not delete old versions by rule, so the bucket will not become empty on its own." = "Провайдер не удаляет старые версии по правилу, поэтому бакет сам не опустеет.";
+
+/* BackendTexts.swift */
+"Leftover delete markers are not removed by rule; “Delete everything now” clears them quickly at the end." = "Оставшиеся delete markers правило не удаляет; «Удалить всё сейчас» быстро уберёт их в конце.";
+
+/* BackendTexts.swift */
+"This provider does not abort unfinished uploads by rule; if any are left, “Delete everything now” removes them quickly at the end." = "Этот провайдер не прерывает незавершённые загрузки по правилу; если они останутся, «Удалить всё сейчас» быстро уберёт их в конце.";
+
+/* BackendTexts.swift */
+"The provider accepted the emptying rules but did not show them when they were read back, so it is not confirmed what it stored. Some providers apply lifecycle rules with a delay: check Bucket Settings → Lifecycle in a few minutes before relying on it." = "Провайдер принял правила очистки, но не показал их при повторном чтении, поэтому неизвестно, что он сохранил. Некоторые провайдеры применяют правила Lifecycle с задержкой: через несколько минут проверьте настройки бакета → Lifecycle, прежде чем на это полагаться.";
+
+/* BackendTexts.swift: Menu item */
+"Public read for “public/”" = "Публичное чтение для «public/»";
+
+/* BackendTexts.swift: Menu item */
+"Deny unencrypted (HTTP) access" = "Запретить доступ без шифрования (HTTP)";
+
+/* BackendTexts.swift: Menu item */
+"Refuse uploads without an SSE-C key" = "Запретить загрузку без ключа SSE-C";
+
+/* BackendTexts.swift */
+"The system service that checks your password (polkit) cannot be reached. In a Flatpak the lock is not available." = "Системная служба проверки пароля (polkit) недоступна. Во Flatpak блокировка недоступна.";
+
+/* BackendTexts.swift */
+"The system does not know how to unlock Octobucket: its polkit policy is not installed. Install Octobucket from a package, or ask your administrator." = "Система не знает, как разблокировать Octobucket: его политика polkit не установлена. Установите Octobucket из пакета или обратитесь к администратору.";
+
+/* BackendTexts.swift */
+"The screen lock of the desktop cannot be watched here." = "Здесь нельзя отследить блокировку экрана.";
+
+/* BackendTexts.swift */
+"Octobucket is already running. Switch to its window: two copies working with the same settings would overwrite each other's connections, keys and jobs." = "Octobucket уже запущен. Перейдите в его окно: две копии с одними настройками перезаписывали бы подключения, ключи и задания друг друга.";
+
+/* BackendTexts.swift */
+"An agent (octod mcp) is working with your storages right now, without this window. Open Octobucket again when it has finished, or end the agent's session." = "Агент (octod mcp) сейчас работает с вашими хранилищами без этого окна. Откройте Octobucket снова, когда он закончит, или завершите сеанс агента.";
+
+/* BackendTexts.swift */
+"The Octobucket backend refused to start (%@)." = "Бэкенд Octobucket отказался запускаться (%@).";
+
+/* BackendTexts.swift */
+"The backend is not running." = "Бэкенд не запущен.";
+
+/* BackendTexts.swift */
+"The backend stopped unexpectedly." = "Бэкенд неожиданно остановился.";
+
+/* BackendTexts.swift: The argument is the storage's answer */
+"The storage refused access (%@). What this key may do here is set by the bucket policy and the key's own permissions." = "Хранилище отказало в доступе (%@). Что этому ключу можно делать здесь, задают политика бакета и права самого ключа.";
+
+/* BackendTexts.swift */
+"Octobucket is locked." = "Octobucket заблокирован.";
+
+/* BackendTexts.swift */
+"The storage cannot be reached. Check the network and the address of the connection." = "Хранилище недоступно. Проверьте сеть и адрес подключения.";
+
+/* BackendTexts.swift */
+"The secure connection to the storage failed." = "Не удалось установить защищённое соединение с хранилищем.";
+
+/* BackendTexts.swift */
+"The storage did not accept the credentials of the connection." = "Хранилище не приняло учётные данные подключения.";
+
+/* BackendTexts.swift */
+"The object is encrypted with a customer key (SSE-C)." = "Объект зашифрован пользовательским ключом (SSE-C).";
+
+/* BackendTexts.swift */
+"The customer key does not fit this object." = "Пользовательский ключ не подходит к этому объекту.";
+
+/* BackendTexts.swift */
+"The Octobucket backend (octod) was not found. Reinstall Octobucket." = "Бэкенд Octobucket (octod) не найден. Переустановите Octobucket.";
+
+/* BackendTexts.swift */
+"The Octobucket backend could not be started: %@" = "Не удалось запустить бэкенд Octobucket: %@";
+
+/* BackendTexts.swift */
+"The Octobucket backend is of another version than the app. Reinstall Octobucket." = "Версия бэкенда Octobucket не совпадает с версией приложения. Переустановите Octobucket.";
+
+/* BackendTexts.swift */
+"The Octobucket backend keeps stopping." = "Бэкенд Octobucket раз за разом останавливается.";
+
+/* BrowserView.swift */
+"Name" = "Имя";
+
+/* BrowserView.swift */
+"Modified" = "Изменён";
+
+/* BrowserView.swift */
+"Size" = "Размер";
+
+/* BrowserView.swift */
+"Storage Class" = "Класс хранения";
+
+/* BrowserView.swift */
+"—" = "—";
+
+/* BrowserView.swift */
+"Open" = "Открыть";
+
+/* BrowserView.swift */
+"Copy To…" = "Копировать в…";
+
+/* BrowserView.swift */
+"Download…" = "Скачать…";
+
+/* BrowserView.swift */
+"Upload Here…" = "Загрузить сюда…";
+
+/* BrowserView.swift */
+"New Folder…" = "Новая папка…";
+
+/* BrowserView.swift */
+"Check Whole Folder…" = "Проверить всю папку…";
+
+/* BrowserView.swift */
+"Export File List…" = "Выгрузить список файлов…";
+
+/* BrowserView.swift */
+"Delete…" = "Удалить…";
+
+/* BrowserView.swift */
+"Copy Key" = "Копировать ключ";
+
+/* BrowserView.swift */
+"Copy Keys" = "Скопировать ключи";
+
+/* BrowserView.swift */
+"Cannot List This Folder" = "Не удалось показать содержимое папки";
+
+/* BrowserView.swift */
+"Try Again" = "Повторить";
+
+/* BrowserView.swift */
+"Empty Folder" = "Пустая папка";
+
+/* BrowserView.swift */
+"No Matches" = "Ничего не найдено";
+
+/* BrowserView.swift */
+"“Not checked” is not “not encrypted”: Octobucket asks the storage only about objects you have seen." = "«Не проверено» не значит «не зашифровано»: Octobucket спрашивает хранилище только об объектах, которые были показаны.";
+
+/* BrowserView.swift */
+"Path" = "Путь";
+
+/* BrowserView.swift */
+"%@ · %@ so far" = "%@ · %@ на данный момент";
+
+/* BrowserView.swift */
+"Uploads are not possible here" = "Сюда загружать нельзя";
+
+/* BrowserView.swift */
+"Upload here" = "Загрузить сюда";
+
+/* BucketSettings.swift */
+"Policy" = "Политика";
+
+/* BucketSettings.swift */
+"Unfinished Uploads" = "Незавершённые загрузки";
+
+/* BucketSettings.swift */
+"Bucket Settings" = "Настройки бакета";
+
+/* BucketSettings.swift */
+"%@ › %@" = "%@ › %@";
+
+/* BucketSettings.swift */
+"Done" = "Готово";
+
+/* BucketSettings.swift */
+"Object Lock is off for this bucket. It can only be turned on when a bucket is created." = "Object Lock для этого бакета выключен. Включить его можно только при создании бакета.";
+
+/* BucketSettings.swift */
+"Default retention" = "Хранение по умолчанию";
+
+/* BucketSettings.swift */
+"None" = "Нет";
+
+/* BucketSettings.swift */
+"Period" = "Срок";
+
+/* BucketSettings.swift */
+"days" = "дн.";
+
+/* BucketSettings.swift */
+"years" = "лет";
+
+/* BucketSettings.swift */
+"An object written now is kept until" = "Объект, записанный сейчас, хранится до";
+
+/* BucketSettings.swift */
+"I understand that nobody, not even the bucket's owner, can shorten the retention of the objects it locks" = "Я понимаю, что никто, даже владелец бакета, не сможет сократить удержание заблокированных объектов";
+
+/* BucketSettings.swift */
+"New objects get this retention; existing ones keep theirs." = "Новые объекты получают это удержание, у существующих остаётся своё.";
+
+/* BucketSettings.swift */
+"Saved" = "Сохранено";
+
+/* BucketSettings.swift */
+"Save" = "Сохранить";
+
+/* BucketSettings.swift */
+"Object" = "Объект";
+
+/* BucketSettings.swift */
+"Started" = "Начата";
+
+/* BucketSettings.swift */
+"Parts" = "Части";
+
+/* BucketSettings.swift */
+"No Unfinished Uploads" = "Незавершённых загрузок нет";
+
+/* BucketSettings.swift */
+"Abort Selected…" = "Прервать выбранные…";
+
+/* BucketSettings.swift */
+"Older than" = "Старше";
+
+/* BucketSettings.swift */
+"Abort…" = "Прервать…";
+
+/* BucketSettings.swift */
+"Abort" = "Прервать";
+
+/* BucketSettings.swift */
+"Cancel" = "Отменить";
+
+/* BucketSettings.swift */
+"Started between %@ and %@." = "Начаты между %@ и %@.";
+
+/* BucketSettings.swift */
+"New objects are encrypted with" = "Новые объекты шифруются";
+
+/* BucketSettings.swift */
+"The connection's key (%@)" = "ключом подключения (%@)";
+
+/* BucketSettings.swift */
+"none" = "нет";
+
+/* BucketSettings.swift */
+"No key" = "Без ключа";
+
+/* BucketSettings.swift */
+"The key is also tried on objects that need one. A bucket has one key: to change it, copy the objects into another bucket." = "Ключ также пробуется для объектов, которым он нужен. У бакета один ключ: чтобы сменить его, скопируйте объекты в другой бакет.";
+
+/* ConnectionSheet.swift */
+"Edit Connection" = "Изменение подключения";
+
+/* ConnectionSheet.swift */
+"New Connection" = "Новое подключение";
+
+/* ConnectionSheet.swift */
+"Access keys are kept in the macOS Keychain, not in the settings file." = "Ключи доступа хранятся в связке ключей macOS, а не в файле настроек.";
+
+/* ConnectionSheet.swift */
+"Add" = "Добавить";
+
+/* ConnectionSheet.swift */
+"Trust This Server?" = "Доверять этому серверу?";
+
+/* ConnectionSheet.swift */
+"Trust" = "Доверять";
+
+/* ConnectionSheet.swift */
+"Test Again" = "Проверить снова";
+
+/* ConnectionSheet.swift */
+"Test Connection" = "Проверить подключение";
+
+/* ConnectionSheet.swift */
+"Provider" = "Провайдер";
+
+/* ConnectionSheet.swift */
+"Where to get access keys" = "Где взять ключи доступа";
+
+/* ConnectionSheet.swift */
+"e.g. backups-eu" = "например, backups-eu";
+
+/* ConnectionSheet.swift */
+"Some secrets of this connection are missing from the Keychain; enter them again." = "Некоторых секретов этого подключения нет в связке ключей; введите их снова.";
+
+/* ConnectionSheet.swift */
+"Not trusted yet: test the connection" = "Ещё не доверенный: проверьте подключение";
+
+/* ConnectionSheet.swift */
+"Choose…" = "Выбрать…";
+
+/* ConnectionSheet.swift */
+"Select Region" = "Выбрать регион";
+
+/* ConnectionSheet.swift */
+"From File…" = "Из файла…";
+
+/* ConnectionSheet.swift */
+"Type In" = "Ввести вручную";
+
+/* ConnectionSheet.swift */
+"Stored — leave empty to keep" = "Сохранено — оставьте пустым";
+
+/* ConnectionSheet.swift */
+"Waiting for the browser…" = "Ожидание браузера…";
+
+/* ConnectionSheet.swift */
+"Open Again" = "Открыть снова";
+
+/* ConnectionSheet.swift */
+"Code" = "Код";
+
+/* ConnectionSheet.swift */
+"Code from the page" = "Код со страницы";
+
+/* ConnectionSheet.swift */
+"Address the browser could not open" = "Адрес, который браузер не смог открыть";
+
+/* ConnectionSheet.swift */
+"Continue" = "Продолжить";
+
+/* ConnectionSheet.swift */
+"Signed in with another account: this connection will reach other storage." = "Вход выполнен в другую учётную запись: подключение будет вести к другому хранилищу.";
+
+/* ConnectionSheet.swift */
+"I understand: save the connection like this" = "Я понимаю риск: сохранить подключение так";
+
+/* ConnectionSheet.swift */
+"Connection works." = "Подключение работает.";
+
+/* ConnectionSheet.swift */
+"Could not connect." = "Не удалось подключиться.";
+
+/* ConnectionSheet.swift */
+"Checking…" = "Проверка…";
+
+/* ConnectionSheet.swift */
+"What this server supports (checked against it)" = "Что поддерживает этот сервер (проверено на нём)";
+
+/* ConnectionSheet.swift */
+"What %@ supports by its documentation" = "Что поддерживает %@ по документации";
+
+/* ConnectionSheet.swift */
+"Upload" = "Загрузить";
+
+/* CopyDestinationSheet.swift */
+"Move To" = "Переместить в";
+
+/* CopyDestinationSheet.swift */
+"Copy To" = "Копировать в";
+
+/* CopyDestinationSheet.swift */
+"Action" = "Действие";
+
+/* CopyDestinationSheet.swift */
+"Copy" = "Копировать";
+
+/* CopyDestinationSheet.swift */
+"Move" = "Переместить";
+
+/* CopyDestinationSheet.swift */
+"Connection" = "Подключение";
+
+/* CopyDestinationSheet.swift */
+"Bucket" = "Бакет";
+
+/* CopyDestinationSheet.swift */
+"Top of the bucket" = "Корень бакета";
+
+/* EncryptionChip.swift */
+"Could not check" = "Проверить не удалось";
+
+/* EncryptionChip.swift */
+"Not checked" = "Не проверено";
+
+/* EncryptionChip.swift */
+"SSE-C · key needed" = "SSE-C · нужен ключ";
+
+/* EncryptionChip.swift */
+"SSE-C · key does not fit" = "SSE-C · ключ не подходит";
+
+/* EncryptionChip.swift */
+"Not detected" = "Не обнаружено";
+
+/* EncryptionScanSheet.swift */
+"Check Encryption" = "Проверка шифрования";
+
+/* EncryptionScanSheet.swift */
+"The whole bucket “%@”." = "Весь бакет «%@».";
+
+/* EncryptionScanSheet.swift */
+"Folder “%@” of the bucket “%@”." = "Папка «%@» бакета «%@».";
+
+/* EncryptionScanSheet.swift */
+"“Not detected” means the server reports no encryption; it does not show encryption done before upload or silently by the provider." = "«Не обнаружено» значит, что сервер не сообщает о шифровании; шифрование до загрузки или незаметное шифрование провайдера так не видно.";
+
+/* EncryptionScanSheet.swift */
+"Close" = "Закрыть";
+
+/* EncryptionScanSheet.swift */
+"Stop" = "Остановить";
+
+/* EncryptionScanSheet.swift */
+"Check Again" = "Проверить снова";
+
+/* EncryptionScanSheet.swift */
+"Check" = "Проверить";
+
+/* EncryptionScanSheet.swift */
+"Counting the objects…" = "Подсчёт объектов…";
+
+/* EncryptionScanSheet.swift */
+"Check every object" = "Проверить каждый объект";
+
+/* EncryptionScanSheet.swift */
+"Check a random sample" = "Проверить случайную выборку";
+
+/* EncryptionScanSheet.swift */
+"Sample size" = "Размер выборки";
+
+/* EncryptionScanSheet.swift */
+"objects" = "объектов";
+
+/* EncryptionScanSheet.swift */
+"A sample answers “does it look consistent?” quickly; it proves nothing about the objects it did not pick." = "Выборка быстро отвечает на вопрос «похоже ли, что всё единообразно?», но ничего не доказывает про объекты, которые в неё не попали.";
+
+/* EncryptionScanSheet.swift */
+"A check that was stopped continues where it stopped: what it found is remembered." = "Остановленная проверка продолжится с того же места: найденное запомнено.";
+
+/* EncryptionScanSheet.swift */
+"Stopped." = "Остановлено.";
+
+/* EncryptionScanSheet.swift */
+"Failed." = "Ошибка.";
+
+/* EncryptionScanSheet.swift */
+"Done." = "Готово.";
+
+/* EncryptionScanSheet.swift */
+"Show More" = "Показать ещё";
+
+/* InspectorView.swift */
+"No Version Selected" = "Версия не выбрана";
+
+/* InspectorView.swift */
+"Select Deleted Objects to Restore" = "Выберите удалённые объекты для восстановления";
+
+/* InspectorView.swift */
+"No Selection" = "Ничего не выбрано";
+
+/* InspectorView.swift */
+"General" = "Основные";
+
+/* InspectorView.swift */
+"Prefix" = "Префикс";
+
+/* InspectorView.swift */
+"Metadata" = "Метаданные";
+
+/* InspectorView.swift */
+"Mode" = "Режим";
+
+/* InspectorView.swift */
+"Key" = "Ключ";
+
+/* InspectorView.swift */
+"Fingerprint" = "Отпечаток";
+
+/* InspectorView.swift */
+"KMS Key" = "Ключ KMS";
+
+/* InspectorView.swift */
+"Content Type" = "Тип содержимого";
+
+/* InspectorView.swift */
+"ETag" = "ETag";
+
+/* InspectorView.swift */
+"Version ID" = "Version ID";
+
+/* InspectorView.swift */
+"Retention" = "Удержание";
+
+/* InspectorView.swift */
+"Until" = "До";
+
+/* InspectorView.swift */
+"Legal Hold" = "Legal Hold";
+
+/* InspectorView.swift */
+"On" = "Вкл.";
+
+/* InspectorView.swift */
+"modified %@" = "изменён %@";
+
+/* InspectorView.swift */
+"Another SSE-C Key Is Needed" = "Нужен другой ключ SSE-C";
+
+/* InspectorView.swift */
+"Octobucket does not try keys on its own: pick the one the object was written with." = "Octobucket не перебирает ключи сам: выберите тот, с которым был записан объект.";
+
+/* InspectorView.swift */
+"No saved keys: import the key in Settings › SSE-C Keys." = "Сохранённых ключей нет: импортируйте ключ в «Настройки» › «Ключи SSE-C».";
+
+/* InspectorView.swift */
+"Read with key" = "Читать ключом";
+
+/* InspectorView.swift */
+"Remember the key for this object" = "Запомнить ключ для этого объекта";
+
+/* JobEditorSheet.swift */
+"New Job" = "Новое задание";
+
+/* JobEditorSheet.swift */
+"Edit Job" = "Изменить задание";
+
+/* JobEditorSheet.swift */
+"Saving a change needs a new dry run." = "После сохранения изменений нужен новый Dry Run.";
+
+/* JobEditorSheet.swift */
+"e.g. Site → static-site" = "например, Сайт → static-site";
+
+/* JobEditorSheet.swift */
+"From" = "Откуда";
+
+/* JobEditorSheet.swift */
+"To" = "Куда";
+
+/* JobEditorSheet.swift */
+"Options" = "Параметры";
+
+/* JobEditorSheet.swift */
+"Bandwidth limit, MB/s (0: none)" = "Ограничение скорости, МБ/с (0 — без ограничения)";
+
+/* JobEditorSheet.swift */
+"Compare by checksum" = "Сравнивать по контрольной сумме";
+
+/* JobEditorSheet.swift */
+"Delete threshold (0: none)" = "Порог удалений (0 — без порога)";
+
+/* JobEditorSheet.swift */
+"Include (one pattern a line)" = "Включить (по шаблону в строке)";
+
+/* JobEditorSheet.swift */
+"Exclude (one pattern a line)" = "Исключить (по шаблону в строке)";
+
+/* JobEditorSheet.swift */
+"Delete excluded files in the destination" = "Удалять исключённые файлы в назначении";
+
+/* JobEditorSheet.swift */
+"Filters" = "Фильтры";
+
+/* JobEditorSheet.swift */
+"rclone patterns below each side's folder: * within a name, ** across folders; a leading / anchors to the folder." = "Шаблоны rclone относительно папки каждой стороны: * — в пределах имени, ** — через папки; / в начале привязывает к папке.";
+
+/* JobEditorSheet.swift */
+"Makes the destination like the source: copies what is new or changed and deletes what the source no longer has." = "Делает назначение таким же, как источник: копирует новое и изменённое и удаляет то, чего в источнике больше нет.";
+
+/* JobEditorSheet.swift */
+"Copies files to the destination and removes them from the source." = "Копирует файлы в назначение и удаляет их из источника.";
+
+/* JobEditorSheet.swift */
+"Copies what is new or changed; deletes nothing." = "Копирует новое и изменённое; ничего не удаляет.";
+
+/* JobEditorSheet.swift */
+"Where" = "Где";
+
+/* JobEditorSheet.swift */
+"This Mac" = "Этот Mac";
+
+/* JobEditorSheet.swift */
+"/Users/…" = "/Users/…";
+
+/* JobEditorSheet.swift */
+"Not a folder" = "Не папка";
+
+/* JobEditorSheet.swift */
+"The top" = "Корень";
+
+/* JobEditorSheet.swift */
+"SSE-C key" = "Ключ SSE-C";
+
+/* JobEditorSheet.swift */
+"%@ (selected by the filters)" = "%@ (отобрано фильтрами)";
+
+/* JobsWindow.swift */
+"Edit…" = "Изменить…";
+
+/* JobsWindow.swift */
+"No Jobs" = "Заданий нет";
+
+/* JobsWindow.swift */
+"A job copies, moves or synchronizes a folder of this Mac and a place of a connection, or two places." = "Задание копирует, перемещает или синхронизирует папку этого Mac и место в подключении либо два таких места.";
+
+/* JobsWindow.swift */
+"New Job…" = "Новое задание…";
+
+/* JobsWindow.swift */
+"No Job Selected" = "Задание не выбрано";
+
+/* JobsWindow.swift */
+"Jobs" = "Задания";
+
+/* JobsWindow.swift */
+"Delete Job “%@”?" = "Удалить задание «%@»?";
+
+/* JobsWindow.swift */
+"Delete" = "Удалить";
+
+/* JobsWindow.swift */
+"Only the job is deleted, not what it copied." = "Удаляется только задание, а не то, что оно скопировало.";
+
+/* JobsWindow.swift */
+"Stop Dry Run" = "Остановить Dry Run";
+
+/* JobsWindow.swift */
+"Dry Run" = "Dry Run";
+
+/* JobsWindow.swift */
+"Dry Run Again" = "Повторить Dry Run";
+
+/* JobsWindow.swift */
+"SSE-C · %@" = "SSE-C · %@";
+
+/* JobsWindow.swift */
+"add" = "добавить";
+
+/* JobsWindow.swift */
+"update" = "обновить";
+
+/* JobsWindow.swift */
+"delete" = "удалить";
+
+/* JobsWindow.swift */
+"Nothing to change." = "Изменять нечего.";
+
+/* JobsWindow.swift */
+"Type the number of files to delete to confirm:" = "Для подтверждения введите число удаляемых файлов:";
+
+/* JobsWindow.swift */
+"A sync runs only after a fresh dry run: it shows what will be copied and deleted." = "Синхронизация запускается только после свежего Dry Run: он показывает, что будет скопировано и удалено.";
+
+/* JobsWindow.swift */
+"Run a dry run to see what the job would change." = "Выполните Dry Run, чтобы увидеть, что изменит задание.";
+
+/* JobsWindow.swift */
+"Dry Run · %@" = "Dry Run · %@";
+
+/* JobsWindow.swift */
+"The destination keeps versions: deleted files become delete markers and can be restored." = "Назначение хранит версии: удалённые файлы становятся маркерами удаления, и их можно восстановить.";
+
+/* JobsWindow.swift */
+"Deleted files cannot be restored." = "Удалённые файлы восстановить нельзя.";
+
+/* JobsWindow.swift */
+"Source" = "Источник";
+
+/* JobsWindow.swift */
+"Destination" = "Назначение";
+
+/* JobsWindow.swift */
+"Update" = "Обновить";
+
+/* JobsWindow.swift */
+"Run" = "Запуск";
+
+/* JobsWindow.swift */
+"· %@" = "· %@";
+
+/* JobsWindow.swift */
+"Parallel transfers" = "Параллельные передачи";
+
+/* JobsWindow.swift */
+"%@ MB/s" = "%@ МБ/с";
+
+/* JobsWindow.swift */
+"Bandwidth limit" = "Ограничение скорости";
+
+/* JobsWindow.swift */
+"Delete threshold" = "Порог удалений";
+
+/* JobsWindow.swift */
+"Include" = "Включить";
+
+/* JobsWindow.swift */
+"Exclude" = "Исключить";
+
+/* JobsWindow.swift */
+"Sync" = "Синхронизация";
+
+/* JobsWindow.swift */
+"Synchronize" = "Синхронизировать";
+
+/* JobsWindow.swift */
+"Queued" = "В очереди";
+
+/* JobsWindow.swift */
+"Running" = "Выполняется";
+
+/* JobsWindow.swift */
+"Failed" = "Ошибка";
+
+/* JobsWindow.swift */
+"Stopped" = "Остановлено";
+
+/* JobsWindow.swift */
+"Interrupted" = "Прервано";
+
+/* JobsWindow.swift */
+"Not run yet" = "Ещё не запускалось";
+
+/* JobsWindow.swift */
+"%@ of %@" = "%@ из %@";
+
+/* KeysSettings.swift */
+"The provider does not keep customer keys. Lose a key and the objects encrypted with it cannot be read. Keep a copy of every key somewhere other than this Mac." = "Провайдер не хранит пользовательские ключи. Если ключ потерян, зашифрованные им объекты прочитать нельзя. Храните копию каждого ключа не только на этом Mac.";
+
+/* KeysSettings.swift */
+"Import a Key" = "Импортировать ключ";
+
+/* KeysSettings.swift */
+"Delete Key" = "Удалить ключ";
+
+/* KeysSettings.swift */
+"No Keys" = "Ключей нет";
+
+/* KeysSettings.swift */
+"No Key Selected" = "Ключ не выбран";
+
+/* KeysSettings.swift */
+"Import a customer key to encrypt uploads with it (SSE-C)." = "Импортируйте пользовательский ключ, чтобы шифровать им загрузки (SSE-C).";
+
+/* KeysSettings.swift */
+"Something Went Wrong" = "Что-то пошло не так";
+
+/* KeysSettings.swift */
+"OK" = "ОК";
+
+/* KeysSettings.swift */
+"A key that is a default cannot be deleted: new uploads there would go without a key." = "Ключ по умолчанию удалить нельзя: новые загрузки там пошли бы без ключа.";
+
+/* KeysSettings.swift */
+"Delete Key “%@”?" = "Удалить ключ «%@»?";
+
+/* KeysSettings.swift */
+"The key leaves the Keychain; Octobucket keeps no other copy." = "Ключ удаляется из связки ключей; других копий Octobucket не хранит.";
+
+/* KeysSettings.swift */
+"Not a default" = "Не по умолчанию";
+
+/* KeysSettings.swift */
+"AES-256 · added %@" = "AES-256 · добавлен %@";
+
+/* KeysSettings.swift */
+"Rename…" = "Переименовать…";
+
+/* KeysSettings.swift */
+"Copy Fingerprint" = "Скопировать отпечаток";
+
+/* KeysSettings.swift */
+"A hash of the key, not the key: compare it with your backup. Octobucket never shows the key itself." = "Хеш ключа, а не сам ключ: сверьте его с резервной копией. Сам ключ Octobucket никогда не показывает.";
+
+/* KeysSettings.swift */
+"Connection · for buckets without a key of their own" = "Подключение · для бакетов без своего ключа";
+
+/* KeysSettings.swift */
+"Remove" = "Удалить";
+
+/* KeysSettings.swift */
+"Make Default For…" = "Сделать ключом по умолчанию для…";
+
+/* KeysSettings.swift */
+"%@ (deleted) › %@" = "%@ (удалено) › %@";
+
+/* KeysSettings.swift */
+"Rename Key" = "Переименование ключа";
+
+/* KeysSettings.swift */
+"Rename" = "Переименовать";
+
+/* KeysSettings.swift */
+"Make “%@” a Default" = "Сделать «%@» ключом по умолчанию";
+
+/* KeysSettings.swift */
+"New objects there are encrypted with it, and it is tried on objects that need a key." = "Новые объекты там шифруются им, и он пробуется для объектов, которым нужен ключ.";
+
+/* KeysSettings.swift */
+"All buckets without a key of their own" = "Все бакеты без собственного ключа";
+
+/* KeysSettings.swift */
+"Make Default" = "Сделать по умолчанию";
+
+/* KeysSettings.swift */
+"Import SSE-C Key" = "Импорт ключа SSE-C";
+
+/* KeysSettings.swift */
+"The key goes into the Keychain only; the settings keep its id." = "Ключ попадает только в связку ключей; в настройках хранится его идентификатор.";
+
+/* KeysSettings.swift */
+"Paste base64 or hex" = "Вставьте base64 или hex";
+
+/* KeysSettings.swift */
+"e.g. Backups 2027" = "например, Резервные копии 2027";
+
+/* KeysSettings.swift */
+"Key (32 bytes)" = "Ключ (32 байта)";
+
+/* KeysSettings.swift */
+"File" = "Файл";
+
+/* KeysSettings.swift */
+"Compare the fingerprint with your backup. After the import the field is cleared and the key's value appears nowhere again." = "Сверьте отпечаток с резервной копией. После импорта поле очищается, и значение ключа больше нигде не появляется.";
+
+/* KeysSettings.swift */
+"I have a copy of this key somewhere other than this Mac. Without it, objects encrypted with the key cannot be recovered." = "У меня есть копия этого ключа не только на этом Mac. Без неё зашифрованные этим ключом объекты не восстановить.";
+
+/* KeysSettings.swift */
+"Import" = "Импортировать";
+
+/* KeysSettings.swift */
+"The file cannot be read or is larger than 4 KB." = "Файл не читается или больше 4 КБ.";
+
+/* LifecyclePolicyTabs.swift */
+"The bucket is being emptied by lifecycle rules since %@ (expected empty by %@). Writes into it are refused." = "С %@ бакет очищается правилами жизненного цикла (ожидается, что он опустеет к %@). Запись в него запрещена.";
+
+/* LifecyclePolicyTabs.swift */
+"Stop Emptying" = "Остановить очистку";
+
+/* LifecyclePolicyTabs.swift */
+"No Rules" = "Правил нет";
+
+/* LifecyclePolicyTabs.swift */
+"Rules delete objects, old versions and unfinished uploads after a number of days." = "Правила удаляют объекты, старые версии и незавершённые загрузки через заданное число дней.";
+
+/* LifecyclePolicyTabs.swift */
+"Add Rule…" = "Добавить правило…";
+
+/* LifecyclePolicyTabs.swift */
+"Revert" = "Отменить изменения";
+
+/* LifecyclePolicyTabs.swift */
+"The Rules Changed Elsewhere" = "Правила изменены в другом месте";
+
+/* LifecyclePolicyTabs.swift */
+"Load Them" = "Загрузить их";
+
+/* LifecyclePolicyTabs.swift */
+"Keep Editing" = "Продолжить редактирование";
+
+/* LifecyclePolicyTabs.swift */
+"Someone changed this bucket's lifecycle rules since they were read. Nothing was saved. Load them again and redo your change." = "Кто-то изменил правила жизненного цикла бакета после того, как они были прочитаны. Ничего не сохранено. Загрузите их снова и повторите изменение.";
+
+/* LifecyclePolicyTabs.swift */
+"Emptying" = "Очистка";
+
+/* LifecyclePolicyTabs.swift */
+"Has settings not shown here (%@); they are kept." = "Есть настройки, которые здесь не показаны (%@); они сохраняются.";
+
+/* LifecyclePolicyTabs.swift */
+"Whole bucket" = "Весь бакет";
+
+/* LifecyclePolicyTabs.swift */
+"Prefix %@" = "Префикс %@";
+
+/* LifecyclePolicyTabs.swift */
+"remove orphaned delete markers" = "удалять осиротевшие Delete Marker’ы";
+
+/* LifecyclePolicyTabs.swift */
+"New Rule" = "Новое правило";
+
+/* LifecyclePolicyTabs.swift */
+"Edit Rule" = "Изменить правило";
+
+/* LifecyclePolicyTabs.swift */
+"Rule ID" = "ID правила";
+
+/* LifecyclePolicyTabs.swift */
+"Enabled" = "Включено";
+
+/* LifecyclePolicyTabs.swift */
+"Tags (key=value, a line each)" = "Теги (ключ=значение, по одному в строке)";
+
+/* LifecyclePolicyTabs.swift */
+"Delete objects after (days)" = "Удалять объекты через (дней)";
+
+/* LifecyclePolicyTabs.swift */
+"Remove orphaned delete markers" = "Удалять осиротевшие маркеры удаления";
+
+/* LifecyclePolicyTabs.swift */
+"Delete old versions after (days)" = "Удалять старые версии через (дней)";
+
+/* LifecyclePolicyTabs.swift */
+"Keep newer old versions" = "Оставлять новых версий";
+
+/* LifecyclePolicyTabs.swift */
+"Abort unfinished uploads after (days)" = "Прерывать незавершённые загрузки через (дней)";
+
+/* LifecyclePolicyTabs.swift */
+"This rule has settings not shown here; they are kept as they are." = "У правила есть настройки, которые здесь не показаны; они остаются как есть.";
+
+/* LifecyclePolicyTabs.swift */
+"Templates" = "Шаблоны";
+
+/* LifecyclePolicyTabs.swift */
+"Delete Policy…" = "Удалить политику…";
+
+/* LifecyclePolicyTabs.swift */
+"Delete the Bucket Policy?" = "Удалить политику бакета?";
+
+/* LifecyclePolicyTabs.swift */
+"Everything the policy allowed or refused goes with it, its restrictions too." = "Всё, что политика разрешала или запрещала, уходит вместе с ней, в том числе её ограничения.";
+
+/* LifecyclePolicyTabs.swift */
+"The Policy Changed Elsewhere" = "Политика изменена в другом месте";
+
+/* LifecyclePolicyTabs.swift */
+"Load It" = "Загрузить её";
+
+/* LifecyclePolicyTabs.swift */
+"Someone changed this bucket's policy since it was read. Nothing was saved." = "Кто-то изменил политику бакета после того, как она была прочитана. Ничего не сохранено.";
+
+/* LifecyclePolicyTabs.swift */
+"Type the bucket's name to confirm:" = "Для подтверждения введите имя бакета:";
+
+/* LifecyclePolicyTabs.swift */
+"I understand these risks: save the policy like this" = "Я понимаю эти риски: сохранить политику так";
+
+/* LockScreen.swift */
+"Octobucket Is Locked" = "Octobucket заблокирован";
+
+/* LockScreen.swift */
+"Unlock…" = "Разблокировать…";
+
+/* LockScreen.swift */
+"unlock Octobucket" = "разблокировать Octobucket";
+
+/* LockScreen.swift */
+"Transfers and jobs go on while it is locked." = "Пока приложение заблокировано, передачи и задания продолжаются.";
+
+/* LockScreen.swift */
+"This Mac cannot check who you are (no password or Touch ID available), so the lock cannot be opened." = "Этот Mac не может проверить личность пользователя (нет пароля или Touch ID), поэтому блокировку не снять.";
+
+/* LockScreen.swift */
+"Turn Off the Lock" = "Выключить блокировку";
+
+/* LockScreen.swift */
+"Lock Octobucket" = "Заблокировать Octobucket";
+
+/* LockScreen.swift */
+"turn on the lock of Octobucket" = "включить блокировку Octobucket";
+
+/* LockScreen.swift */
+"turn off the lock of Octobucket" = "выключить блокировку Octobucket";
+
+/* LockScreen.swift */
+"When the screen locks" = "При блокировке экрана";
+
+/* LockScreen.swift */
+"After" = "Через";
+
+/* LockScreen.swift */
+"minutes without input (0: never)" = "мин. бездействия (0 — никогда)";
+
+/* LockScreen.swift */
+"When a window is minimized" = "При сворачивании окна";
+
+/* LockScreen.swift */
+"Application Lock" = "Блокировка приложения";
+
+/* LockScreen.swift */
+"Locked, Octobucket hides its windows until you unlock it with Touch ID or your password. Turning the lock on or off asks for them too." = "Заблокированный Octobucket скрывает свои окна, пока его не разблокируют с помощью Touch ID или пароля. Их же спрашивают при включении и выключении блокировки.";
+
+/* LockScreen.swift */
+"This Mac cannot check who you are (no password or Touch ID available): the lock cannot be turned on." = "Этот Mac не может проверить личность пользователя (нет пароля или Touch ID): блокировку включить нельзя.";
+
+/* MainView.swift */
+"No Bucket Selected" = "Бакет не выбран";
+
+/* MainView.swift */
+"Choose a bucket or a connection in the sidebar." = "Выберите бакет или подключение в боковой панели.";
+
+/* MainView.swift */
+"Restarting the backend…" = "Перезапуск бэкенда…";
+
+/* MainView.swift */
+"Back" = "Назад";
+
+/* MainView.swift */
+"Forward" = "Вперёд";
+
+/* MainView.swift */
+"View" = "Вид";
+
+/* MainView.swift */
+"Objects" = "Объекты";
+
+/* MainView.swift */
+"Versions" = "Версии";
+
+/* MainView.swift */
+"Deleted" = "Удалённые";
+
+/* MainView.swift */
+"What to show of the bucket" = "Что показывать в бакете";
+
+/* MainView.swift */
+"New Folder" = "Новая папка";
+
+/* MainView.swift */
+"Refresh" = "Обновить";
+
+/* MainView.swift */
+"Inspector" = "Инспектор";
+
+/* MainView.swift */
+"Hide Inspector" = "Скрыть инспектор";
+
+/* MainView.swift */
+"Show Inspector" = "Показать инспектор";
+
+/* MainView.swift */
+"Delete “%@”?" = "Удалить «%@»?";
+
+/* MainView.swift */
+"The connection's settings and its access keys are removed from this Mac. Nothing is deleted in the storage." = "Настройки подключения и его ключи доступа удаляются с этого Mac. В хранилище ничего не удаляется.";
+
+/* OctobucketApp.swift */
+"Octobucket" = "Octobucket";
+
+/* OctobucketApp.swift */
+"SSE-C Keys" = "Ключи SSE-C";
+
+/* OctobucketApp.swift */
+"New Connection…" = "Новое подключение…";
+
+/* OctobucketApp.swift */
+"Upload…" = "Загрузить…";
+
+/* OctobucketApp.swift */
+"Paste Objects" = "Вставить объекты";
+
+/* OctobucketApp.swift */
+"Go" = "Переход";
+
+/* OctobucketApp.swift */
+"Enclosing Folder" = "Папка уровнем выше";
+
+/* OctobucketApp.swift */
+"Restart Backend" = "Перезапустить бэкенд";
+
+/* OctobucketApp.swift */
+"Quit Octobucket?" = "Завершить Octobucket?";
+
+/* OctobucketApp.swift */
+"A sync job" = "Задание синхронизации";
+
+/* OctobucketApp.swift */
+"Sync job “%@”" = "Задание синхронизации «%@»";
+
+/* OctobucketApp.swift */
+"Quitting cancels what is running:" = "Завершение отменит то, что сейчас выполняется:";
+
+/* OctobucketApp.swift */
+"What was done stays done; unfinished uploads are cleaned up." = "Сделанное останется сделанным; незавершённые загрузки будут убраны.";
+
+/* OctobucketApp.swift */
+"Keep Running" = "Не выходить";
+
+/* OctobucketApp.swift */
+"Quit Anyway" = "Всё равно выйти";
+
+/* OctobucketApp.swift */
+"A sync job failed" = "Задание синхронизации завершилось с ошибкой";
+
+/* OctobucketApp.swift */
+"A sync job is done" = "Задание синхронизации выполнено";
+
+/* OctobucketApp.swift */
+"The app is locked: no names or places" = "Приложение заблокировано: без имён и мест";
+
+/* OctobucketApp.swift */
+"Job “%@” failed" = "Задание «%@» завершилось с ошибкой";
+
+/* OctobucketApp.swift */
+"Job “%@” is done" = "Задание «%@» выполнено";
+
+/* OperationSheets.swift */
+"Folder name" = "Имя папки";
+
+/* OperationSheets.swift */
+"Create" = "Создать";
+
+/* OperationSheets.swift */
+"New Bucket" = "Новый бакет";
+
+/* OperationSheets.swift */
+"Bucket name" = "Имя бакета";
+
+/* OperationSheets.swift */
+"Object Lock can only be turned on now, when the bucket is created; it turns versioning on and cannot be turned off." = "Object Lock можно включить только сейчас, при создании бакета; он включает версионирование и не выключается.";
+
+/* OperationSheets.swift */
+"Counting…" = "Подсчёт…";
+
+/* OperationSheets.swift */
+"Versioning is on: the objects get delete markers, their versions stay and can be restored." = "Версионирование включено: объекты получат маркеры удаления, их версии останутся, и объекты можно будет восстановить.";
+
+/* OperationSheets.swift */
+"This cannot be undone." = "Это нельзя отменить.";
+
+/* OperationSheets.swift */
+"Delete Bucket “%@”?" = "Удалить бакет «%@»?";
+
+/* OperationSheets.swift */
+"The bucket is empty." = "Бакет пуст.";
+
+/* OperationSheets.swift */
+"Delete everything now: every object, version, delete marker and unfinished upload, then the bucket" = "Удалить всё сейчас: каждый объект, версию, маркер удаления и незавершённую загрузку, затем бакет";
+
+/* OperationSheets.swift */
+"Empty it with lifecycle rules: the provider deletes everything within days, without traffic; delete the bucket then" = "Очистить правилами жизненного цикла: провайдер удалит всё за несколько дней, без трафика; затем удалить бакет";
+
+/* OperationSheets.swift */
+"The provider accepted the rules, but could not show what it stored: check the bucket's lifecycle settings." = "Провайдер принял правила, но не смог показать, что сохранил: проверьте настройки жизненного цикла бакета.";
+
+/* OperationSheets.swift */
+"Emptying is scheduled; writes into the bucket are refused until it is stopped. Expected empty by %@." = "Очистка запланирована; пока она не остановлена, запись в бакет запрещена. Ожидается, что он опустеет к %@.";
+
+/* OperationSheets.swift */
+"Schedule Emptying" = "Запланировать очистку";
+
+/* RootView.swift */
+"Stopping…" = "Остановка…";
+
+/* RootView.swift */
+"Unlocking on this Mac is not available yet." = "Разблокировка на этом Mac пока недоступна.";
+
+/* RootView.swift */
+"Starting…" = "Запуск…";
+
+/* RootView.swift */
+"Octobucket Cannot Start" = "Octobucket не может запуститься";
+
+/* RootView.swift */
+"Quit" = "Выйти";
+
+/* SidebarView.swift */
+"Connections" = "Подключения";
+
+/* SidebarView.swift */
+"Bucket Settings…" = "Настройки бакета…";
+
+/* SidebarView.swift */
+"Delete Bucket…" = "Удалить бакет…";
+
+/* SidebarView.swift */
+"New Bucket…" = "Новый бакет…";
+
+/* SidebarView.swift */
+"Edit Connection…" = "Изменить подключение…";
+
+/* SidebarView.swift */
+"Delete Connection…" = "Удалить подключение…";
+
+/* SidebarView.swift */
+"No Connections" = "Подключений нет";
+
+/* SidebarView.swift */
+"Add a connection to an S3 storage, an FTP or an SFTP server." = "Добавьте подключение к хранилищу S3, серверу FTP или SFTP.";
+
+/* SidebarView.swift */
+"Add Connection…" = "Добавить подключение…";
+
+/* SidebarView.swift */
+"Add Connection" = "Добавить подключение";
+
+/* SidebarView.swift */
+"No buckets" = "Нет бакетов";
+
+/* SidebarView.swift */
+"Versioning is on" = "Версионирование включено";
+
+/* SidebarView.swift */
+"Suspend Versioning" = "Приостановить версионирование";
+
+/* SidebarView.swift */
+"Enable Versioning" = "Включить версионирование";
+
+/* TransfersView.swift */
+"Transfers" = "Передачи";
+
+/* TransfersView.swift */
+"No transfers" = "Передач нет";
+
+/* TransfersView.swift */
+"Only server-side copies are running" = "Идут только копирования на сервере";
+
+/* TransfersView.swift */
+"%@/s" = "%@/с";
+
+/* TransfersView.swift */
+"Clear Finished" = "Убрать завершённые";
+
+/* TransfersView.swift */
+"No transfers yet." = "Передач пока нет.";
+
+/* TransfersView.swift */
+"Copies and Moves" = "Копирование и перемещение";
+
+/* TransfersView.swift */
+"Uploads and Downloads" = "Загрузка и скачивание";
+
+/* TransfersView.swift */
+"Show in Finder" = "Показать в Finder";
+
+/* TransfersView.swift */
+"Interrupted: the backend stopped" = "Прервано: бэкенд остановился";
+
+/* TransfersView.swift */
+"The storage asked to wait until %@" = "Хранилище попросило подождать до %@";
+
+/* TransfersView.swift */
+"Uploaded · %@" = "Загружено · %@";
+
+/* TransfersView.swift */
+"Downloaded · %@" = "Скачано · %@";
+
+/* TransfersView.swift */
+"Canceled" = "Отменено";
+
+/* TransfersView.swift */
+"Replace Files Here?" = "Заменить файлы здесь?";
+
+/* TransfersView.swift */
+"Some Files Exist Already" = "Некоторые файлы уже существуют";
+
+/* TransfersView.swift */
+"This storage cannot add a file only where none exists yet: going on writes over any file of the same name, also one that appears meanwhile." = "Это хранилище не умеет добавлять файл, только если его ещё нет: продолжение перезапишет любой файл с тем же именем, в том числе появившийся за это время.";
+
+/* TransfersView.swift */
+"The list is shortened." = "Список сокращён.";
+
+/* TransfersView.swift */
+"Skip Existing" = "Пропустить существующие";
+
+/* TransfersView.swift */
+"Replace" = "Заменить";
+
+/* TransfersView.swift */
+"Moving to %@" = "Перемещение в %@";
+
+/* TransfersView.swift */
+"Copying to %@" = "Копирование в %@";
+
+/* TransfersView.swift */
+"stopped" = "остановлено";
+
+/* VersionsView.swift */
+"Object and Version" = "Объект и версия";
+
+/* VersionsView.swift */
+"Versioning is suspended" = "Версионирование приостановлено";
+
+/* VersionsView.swift */
+"deleted %@" = "удалён %@";
+
+/* VersionsView.swift */
+"Delete Marker" = "Маркер удаления";
+
+/* VersionsView.swift */
+"current" = "текущая";
+
+/* VersionsView.swift */
+"Deleted On" = "Удалён";
+
+/* VersionsView.swift */
+"Last Size" = "Последний размер";
+
+/* VersionsView.swift */
+"Restore" = "Восстановить";
+
+/* VersionsView.swift */
+"Make the newest version current again" = "Снова сделать текущей самую новую версию";
+
+/* VersionsView.swift */
+"Cannot List" = "Не удалось получить список";
+
+/* VersionsView.swift */
+"Nothing Here" = "Здесь ничего нет";
+
+/* VersionsView.swift */
+"Version" = "Версия";
+
+/* VersionsView.swift */
+"vID %@" = "vID %@";
+
+/* VersionsView.swift */
+"Download Version — a key is needed first" = "Скачать версию — сначала нужен ключ";
+
+/* VersionsView.swift */
+"Download Version…" = "Скачать версию…";
+
+/* VersionsView.swift */
+"Make Current…" = "Сделать текущей…";
+
+/* VersionsView.swift */
+"Actions" = "Действия";
+
+/* VersionsView.swift */
+"Make Current copies the version over the current one and keeps its metadata, tags and storage class. The old versions stay." = "«Сделать текущей» копирует версию поверх текущей, сохраняя её метаданные, теги и класс хранения. Старые версии остаются.";
+
+/* VersionsView.swift */
+"Change Retention…" = "Изменить удержание…";
+
+/* VersionsView.swift */
+"Delete Version Permanently…" = "Удалить версию навсегда…";
+
+/* VersionsView.swift */
+"Make This Version Current?" = "Сделать эту версию текущей?";
+
+/* VersionsView.swift */
+"Make Current" = "Сделать текущей";
+
+/* VersionsView.swift */
+"A copy of the version becomes the newest version of “%@”." = "Копия версии станет самой новой версией «%@».";
+
+/* VersionsView.swift */
+"Delete This Version Permanently?" = "Удалить эту версию навсегда?";
+
+/* VersionsView.swift */
+"Version %@ of “%@” is deleted for good." = "Версия %@ объекта «%@» удаляется безвозвратно.";
+
+/* VersionsView.swift */
+"The Version Is Under a Governance Retention" = "Версия находится под удержанием Governance";
+
+/* VersionsView.swift */
+"Delete Bypassing the Lock" = "Удалить в обход блокировки";
+
+/* VersionsView.swift */
+"Credentials allowed to bypass governance retention can delete it anyway." = "Учётные данные с правом обхода удержания Governance всё равно могут её удалить.";
+
+/* VersionsView.swift */
+"Retention of This Version" = "Удержание этой версии";
+
+/* VersionsView.swift */
+"Bypass the governance retention" = "Обойти удержание Governance";
+
+/* VersionsView.swift */
+"I understand that nobody, not even the bucket's owner, can shorten or remove this retention" = "Я понимаю, что никто, даже владелец бакета, не сможет сократить или снять это удержание";
+
+/* VersionsView.swift */
+"Apply" = "Применить";
+
+/* MainView.swift */
+"Export File List" = "Выгрузить список файлов";
+
+/* MainView.swift */
+"Save the list of all files in this folder and its subfolders as CSV" = "Сохранить список всех файлов этой папки и вложенных папок в CSV";
+
+/* OperationSheets.swift */
+"Stopped. No file was written." = "Остановлено. Файл не записан.";
+
+/* BackendTexts.swift */
+"Access for keys" = "Доступ для ключей";
+
+/* BackendTexts.swift */
+"bucket policies do not name access keys" = "политики бакета не указывают ключи доступа";
+
+/* BackendTexts.swift */
+"Project ID" = "ID проекта";
+
+/* BackendTexts.swift */
+"The number in the project's address in Hetzner Console" = "Число в адресе проекта в Hetzner Console";
+
+/* BackendTexts.swift */
+"Access Key" = "Access Key";
+
+/* BackendTexts.swift */
+"Fill in this field." = "Заполните это поле.";
+
+/* BackendTexts.swift */
+"This is not a value of this field: check what you copied." = "Это значение не подходит для этого поля: проверьте, что вы скопировали.";
+
+/* BackendTexts.swift */
+"Choose an access level." = "Выберите уровень доступа.";
+
+/* BackendTexts.swift */
+"Read only" = "Только чтение";
+
+/* BackendTexts.swift */
+"Read and write" = "Чтение и запись";
+
+/* LifecyclePolicyTabs.swift */
+"Access for Keys" = "Доступ для ключей";
+
+/* LifecyclePolicyTabs.swift */
+"No key is given access by this policy." = "Эта политика не даёт доступа ни одному ключу.";
+
+/* LifecyclePolicyTabs.swift */
+"Revoke" = "Отозвать";
+
+/* LifecyclePolicyTabs.swift */
+"Take this key's access out of the policy" = "Убрать доступ этого ключа из политики";
+
+/* LifecyclePolicyTabs.swift */
+"Give a Key Access…" = "Дать доступ ключу…";
+
+/* KeyGrantSheet.swift */
+"Give a Key Access" = "Доступ для ключа";
+
+/* KeyGrantSheet.swift */
+"The policy will let this key read the bucket, or read and change it. Name a key of another project: a key reaches every bucket of its own project anyway." = "Политика позволит этому ключу читать бакет или читать и изменять его. Укажите ключ другого проекта: бакеты своего проекта ключу и так доступны.";
+
+/* KeyGrantSheet.swift */
+"Access" = "Доступ";
+
+/* KeyGrantSheet.swift */
+"The access starts once the policy is saved." = "Доступ появится, когда политика будет сохранена.";
+
+/* KeyGrantSheet.swift */
+"Add to Policy" = "Добавить в политику";
+
+/* Find by list */
+"Find by List" = "Найти по списку";
+"Find by List…" = "Найти по списку…";
+"Keys from the top of the bucket, one per line:" = "Ключи от корня бакета, по одному на строку:";
+"A line ending in * finds every key that begins so, a line ending in / everything in that folder. Select the objects found to download them." = "Строка с * в конце находит все ключи, которые так начинаются, строка с / в конце — всё в этой папке. Выделите найденные объекты, чтобы скачать.";
+"Show" = "Показать";
+"Showing the objects of a list. Select them to download them." = "Показаны объекты из списка. Выделите их, чтобы скачать.";
+"Edit List…" = "Изменить список…";
+"Copy Not Found" = "Копировать ненайденные";
+"Back to Folder" = "Назад к папке";
+"Enter at least one key." = "Введите хотя бы один ключ.";
+"A line of \"*\" alone would be the whole bucket: put the start of the keys before the star." = "Строка из одной «*» — это весь бакет: укажите перед звёздочкой начало ключей.";

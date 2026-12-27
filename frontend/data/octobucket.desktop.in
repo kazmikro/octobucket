@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Octobucket
+GenericName=S3 Storage Manager
+GenericName[ru]=Менеджер хранилищ S3
+Comment=Browse, version and sync S3-compatible storage
+Comment[ru]=Просмотр, версии и синхронизация S3-совместимых хранилищ
+Exec=octobucket
+Icon=@OCTOBUCKET_APP_ID@
+Terminal=false
+Categories=Qt;KDE;Network;FileTransfer;
+Keywords=S3;bucket;MinIO;Hetzner;AWS;R2;Backblaze;sync;backup;
+StartupWMClass=octobucket

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@OCTOBUCKET_APP_ID@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>Octobucket</name>
+  <summary>Manage S3, FTP and SFTP storage</summary>
+  <summary xml:lang="ru">Управление хранилищами S3, FTP и SFTP</summary>
+  <developer id="io.github.kazmikro">
+    <name>The Octobucket Authors</name>
+  </developer>
+  <url type="homepage">https://kazmikro.github.io/octobucket</url>
+  <url type="vcs-browser">https://github.com/kazmikro/octobucket</url>
+  <url type="bugtracker">https://github.com/kazmikro/octobucket/issues</url>
+  <description>
+    <p>Octobucket is a desktop manager for S3-compatible object storage such as Amazon S3, Hetzner Object Storage, Cloudflare R2, Backblaze B2 and RustFS, and for FTP and SFTP servers.</p>
+    <p>This is an early version: try it on test connections and buckets before you use it with data you cannot lose.</p>
+    <ul>
+      <li>Browse buckets and objects, upload and download files</li>
+      <li>Version history, deleted objects and one-click restore</li>
+      <li>Folder sync with a dry-run preview (rclone)</li>
+      <li>Encryption with your own keys (SSE-C)</li>
+      <li>Lifecycle rules, Object Lock and bucket policies</li>
+      <li>Keys are kept in the system keyring</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">@OCTOBUCKET_APP_ID@.desktop</launchable>
+  <provides>
+    <binary>octobucket</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@PROJECT_VERSION@" date="2026-11-18">
+      <description><p>Development build.</p></description>
+    </release>
+  </releases>
+</component>

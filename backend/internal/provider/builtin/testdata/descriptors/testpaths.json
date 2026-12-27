@@ -1,0 +1,52 @@
+{
+  "id": "testpaths",
+  "kind": "testdir",
+  "name": {
+    "key": "provider.testpaths.name",
+    "text": "Test folder with paths"
+  },
+  "hint": {
+    "key": "provider.testpaths.hint",
+    "text": "A local folder to browse, transfer and sync (debug only)"
+  },
+  "badge": "TP",
+  "form": [
+    {
+      "id": "root",
+      "type": "path",
+      "label": {
+        "key": "field.testdir.root",
+        "text": "Folder"
+      },
+      "placeholder": "/home/user/data",
+      "required": true
+    },
+    {
+      "id": "token",
+      "type": "password",
+      "label": {
+        "key": "field.testdir.token",
+        "text": "Token (optional)"
+      },
+      "secret": true
+    },
+    {
+      "id": "key",
+      "type": "pem",
+      "label": {
+        "key": "field.testpaths.key",
+        "text": "Key (optional)"
+      },
+      "placeholder": "-----BEGIN PRIVATE KEY-----",
+      "secret": true,
+      "clear": {
+        "key": "field.testpaths.key.clear",
+        "text": "Remove the stored key"
+      },
+      "fromFile": {
+        "key": "field.testpaths.key.fromFile",
+        "text": "From file…"
+      }
+    }
+  ]
+}

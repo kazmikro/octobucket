@@ -1,0 +1,37 @@
+{
+  "id": "testsignin",
+  "kind": "testdir",
+  "name": {
+    "key": "provider.testsignin.name",
+    "text": "Test folder with a sign-in"
+  },
+  "hint": {
+    "key": "provider.testsignin.hint",
+    "text": "A local folder reached by signing in to a fake service (debug only)"
+  },
+  "badge": "TS",
+  "form": [
+    {
+      "id": "root",
+      "type": "path",
+      "label": {
+        "key": "field.testdir.root",
+        "text": "Folder"
+      },
+      "placeholder": "/home/user/data",
+      "required": true
+    },
+    {
+      "id": "account",
+      "type": "signIn",
+      "label": {
+        "key": "field.testsignin.account",
+        "text": "Account"
+      },
+      "action": {
+        "key": "field.testsignin.account.action",
+        "text": "Sign In…"
+      }
+    }
+  ]
+}

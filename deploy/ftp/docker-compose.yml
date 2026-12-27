@@ -1,0 +1,59 @@
+# Local FTP test environment for Octobucket: two different servers, so that
+# FTP -> FTP sync runs between real, differently behaving servers.
+#
+#   ftp-a  ProFTPD: MLSD/MFMT, plain + explicit TLS on 19021, implicit TLS on 19990,
+#          and plain on 19023 with symbolic links shown as what they point to
+#          (ShowSymlinks off)
+#   ftp-b  vsftpd:  LIST only (times to the minute), plain on 19022
+#
+#   make ftp-up | ftp-reset | ftp-down | ftp-logs
+#
+# Passive ports are published one to one (the server announces 127.0.0.1 and
+# its own port). TLS uses the self-signed certificate of deploy/ftp/certs
+# (make ftp-certs), independent of the MinIO stand.
+# All credentials below are throwaway test values.
+
+name: octobucket-ftp-test
+
+x-ftp: &ftp
+  environment:
+    FTP_USER: octo
+    FTP_PASS: octo-ftp-secret-0001
+  tmpfs:
+    - /srv/ftp
+
+services:
+  ftp-a:
+    <<: *ftp
+    image: octobucket/proftpd-test:1.3.9b
+    build:
+      context: .
+      dockerfile: Dockerfile.proftpd
+    volumes:
+      - ./certs:/certs:ro
+    ports:
+      - "127.0.0.1:19021:21"
+      - "127.0.0.1:19990:990"
+      - "127.0.0.1:19023:2121"
+      - "127.0.0.1:19100-19119:19100-19119"
+      - "127.0.0.1:19140-19149:19140-19149"
+    healthcheck:
+      test: ["CMD", "sh", "-c", "nc -z 127.0.0.1 21 && nc -z 127.0.0.1 990 && nc -z 127.0.0.1 2121"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  ftp-b:
+    <<: *ftp
+    image: octobucket/vsftpd-test:3.0.5
+    build:
+      context: .
+      dockerfile: Dockerfile.vsftpd
+    ports:
+      - "127.0.0.1:19022:21"
+      - "127.0.0.1:19120-19139:19120-19139"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "21"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

@@ -1,0 +1,112 @@
+---
+import { milestones } from '../data/roadmap';
+import { roadmapUrl } from '../data/site';
+
+const stateText = { done: 'done', next: 'next', planned: 'planned', goal: 'planned' };
+---
+
+<section id="roadmap" class="roadmap container">
+  <div class="head">
+    <div>
+      <h2 class="section-title">Where the octopus is swimming</h2>
+      <p class="section-lead">From a solid S3 browser to a calm backup tool for every storage you have.</p>
+    </div>
+    <a class="full" href={roadmapUrl}>Full roadmap →</a>
+  </div>
+  <ol class="visually-hidden">
+    {milestones.map((m) => <li>{m.version.replace(' · next', '')}: {m.title} ({stateText[m.state]})</li>)}
+  </ol>
+  <div class="scroller">
+    <svg viewBox="0 0 1100 270" aria-hidden="true">
+      <path d="M40 170 C140 60 220 60 300 140 S460 220 540 140 S700 60 780 140 S940 220 1060 110" fill="none" stroke="#F3EAF7" stroke-width="12" stroke-linecap="round"></path>
+      <path d="M40 170 C140 60 220 60 300 140" fill="none" stroke="#9140B0" stroke-width="12" stroke-linecap="round"></path>
+      <path d="M40 170 C140 60 220 60 300 140" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" class="dash"></path>
+      {milestones.map((m) => {
+        const titleY = m.labelBelow ? m.y + 54 : m.y - 40;
+        const subY = m.labelBelow ? m.y + 76 : m.y - 64;
+        const anchor = m.state === 'goal' ? 'end' : 'middle';
+        const tx = m.state === 'goal' ? m.x - 12 : m.x;
+        return (
+          <g>
+            {m.state === 'done' && (
+              <g>
+                <circle cx={m.x} cy={m.y} r="15" fill="#9140B0"></circle>
+                <path d={`M${m.x - 7} ${m.y} l5 5 l9 -9`} fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+              </g>
+            )}
+            {m.state === 'next' && (
+              <g>
+                <circle cx={m.x} cy={m.y} r="11" fill="#FFA70D" class="pulse"></circle>
+                <circle cx={m.x} cy={m.y} r="19" fill="#FFFFFF" stroke="#FFA70D" stroke-width="6"></circle>
+                <circle cx={m.x} cy={m.y} r="8" fill="#FFA70D"></circle>
+              </g>
+            )}
+            {m.state === 'planned' && <circle cx={m.x} cy={m.y} r="12" fill="#FFFFFF" stroke="#D9C6E3" stroke-width="4"></circle>}
+            {m.state === 'goal' && (
+              <g>
+                <circle cx={m.x} cy={m.y} r="17" fill="#3A0D43"></circle>
+                <path d={`M${m.x} ${m.y - 9} l2.6 5.6 6 .8 -4.4 4.2 1.1 6 -5.3 -2.9 -5.3 2.9 1.1 -6 -4.4 -4.2 6 -.8z`} fill="#FFA70D"></path>
+              </g>
+            )}
+            <text x={tx} y={titleY} text-anchor={anchor} class="version">{m.version}</text>
+            <text x={tx} y={subY} text-anchor={anchor} class="title">{m.title}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+</section>
+
+<style>
+  .roadmap {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 24px;
+    margin-bottom: 32px;
+  }
+
+  .head .section-lead {
+    margin-top: 12px;
+  }
+
+  .full {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .scroller {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scroller svg {
+    width: 100%;
+    min-width: 760px;
+    height: auto;
+  }
+
+  .version {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    fill: var(--plum);
+  }
+
+  .title {
+    font-family: var(--font-body);
+    font-size: 13px;
+    fill: var(--text-muted);
+  }
+</style>

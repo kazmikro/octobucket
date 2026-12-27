@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (unit + S3/FTP/SFTP integration)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      # The version the Flatpak bundles: Ubuntu's rclone (1.60) is too old.
+      - name: Install rclone (Stage 3 sync tests)
+        run: scripts/install-rclone.sh
+      - name: Start S3 test environment (RustFS)
+        run: make rustfs-up
+      - name: Start FTP test environment
+        run: make ftp-up
+      - name: Start SFTP test environment
+        run: make sftp-up
+      - name: Unit tests
+        run: cd backend && go vet ./... && go test -race -count=1 ./...
+      - name: Integration tests
+        run: make test-int
+      - name: Cross-compile (macOS, Windows)
+        run: make check-cross
+      - name: Test environment logs on failure
+        if: failure()
+        run: |
+          docker compose -f deploy/rustfs/docker-compose.yml logs
+          docker compose -f deploy/ftp/docker-compose.yml logs
+          docker compose -f deploy/sftp/docker-compose.yml logs
+
+  backend-macos:
+    name: macOS (backend unit, Swift client, app bundle)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Unit tests
+        run: cd backend && go vet ./... && go test -race -count=1 ./...
+      # The rclone the app bundles, also for the job tests.
+      - name: App helpers (universal octod + rclone)
+        run: make macos-helpers GO=go
+      - name: macOS client tests (Swift, against octod)
+        run: make macos-test GO=go
+      - name: macOS client translations
+        run: make macos-strings
+      - name: macOS app bundle
+        run: make macos-app GO=go
+
+  frontend:
+    name: Frontend (Qt/Kirigami, offscreen)
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:43
+    steps:
+      - name: Install toolchain
+        run: >
+          dnf install -y --setopt=install_weak_deps=False
+          git make cmake ninja-build gcc-c++ golang rclone
+          extra-cmake-modules qt6-qtbase-devel qt6-qtdeclarative-devel
+          kf6-kirigami-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-qqc2-desktop-style
+          kf6-syntax-highlighting
+      - uses: actions/checkout@v7
+      # The checkout belongs to another user than the container's root: without
+      # this git refuses it, and go build cannot stamp the VCS state.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Build
+        run: make build GO=go
+      # Tests labelled "s3" need the S3 test server; they run in the full
+      # gate locally (`make gate-N`). Here: unit, backend process, app lifecycle.
+      - name: Tests (unit, backend process, app lifecycle)
+        run: ctest --test-dir build -L 'unit|backend|gui' --output-on-failure
+
+  # A signed, notarized dmg of the macOS app for a version tag. It runs only
+  # where the secrets are set: the Developer ID certificate (base64 of the
+  # .p12 and its password) and an app-specific password for notarytool.
+  macos-release:
+    name: macOS release (signed, notarized dmg)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [backend-macos]
+    runs-on: macos-15
+    env:
+      HAS_SECRETS: ${{ secrets.MACOS_CERT_P12 != '' && secrets.NOTARY_APPLE_ID != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.HAS_SECRETS == 'true'
+      - uses: actions/setup-go@v7
+        if: env.HAS_SECRETS == 'true'
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Import the Developer ID certificate
+        if: env.HAS_SECRETS == 'true'
+        env:
+          P12: ${{ secrets.MACOS_CERT_P12 }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+        run: |
+          keychain=$RUNNER_TEMP/release.keychain-db
+          security create-keychain -p "" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "" "$keychain"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+      - name: Store the notarization credentials
+        if: env.HAS_SECRETS == 'true'
+        run: >
+          xcrun notarytool store-credentials octobucket-notary
+          --apple-id "${{ secrets.NOTARY_APPLE_ID }}" --team-id "${{ secrets.NOTARY_TEAM_ID }}"
+          --password "${{ secrets.NOTARY_PASSWORD }}"
+      - name: Build, sign, notarize
+        if: env.HAS_SECRETS == 'true'
+        env:
+          DEVELOPER_ID: ${{ secrets.DEVELOPER_ID }}
+          NOTARY_PROFILE: octobucket-notary
+        run: make macos-release GO=go VERSION=${GITHUB_REF_NAME}
+      - uses: actions/upload-artifact@v5
+        if: env.HAS_SECRETS == 'true'
+        with:
+          name: Octobucket-${{ github.ref_name }}.dmg
+          path: build/macos/release/Octobucket-*.dmg

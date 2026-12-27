@@ -1,0 +1,13 @@
+/build/
+/deploy/rustfs/certs/
+/deploy/ftp/certs/
+/deploy/sftp/keys/
+/deploy/sftp/keys.tmp/
+*.user
+.idea/
+.vscode/
+.directory
+CLAUDE.local.md
+/site/node_modules/
+/site/dist/
+/site/.astro/

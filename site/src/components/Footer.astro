@@ -1,0 +1,52 @@
+---
+import logo from '../assets/octobucket-horizontal.svg';
+import { issuesUrl, licenseUrl, repoUrl, roadmapUrl } from '../data/site';
+---
+
+<footer class="footer container">
+  <img src={logo.src} alt="Octobucket" width={87} height={36} loading="lazy" decoding="async" />
+  <nav aria-label="Project">
+    <a href={repoUrl}>GitHub</a>
+    <a href={issuesUrl}>Issues</a>
+    <a href={roadmapUrl}>Roadmap</a>
+    <a href={licenseUrl}>Apache 2.0</a>
+  </nav>
+  <p>Go, rclone, Qt 6 and a lot of tentacles.</p>
+</footer>
+
+<style>
+  .footer {
+    padding-top: 8px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 28px;
+    color: var(--text-faint);
+    font-size: 14px;
+  }
+
+  .footer :global(img) {
+    height: 36px;
+    width: auto;
+  }
+
+  nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: var(--purple-deep);
+  }
+</style>

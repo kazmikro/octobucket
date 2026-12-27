@@ -1,0 +1,59 @@
+---
+import mascot from '../assets/octobucket-icon.svg';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base title="Not found – Octobucket" description="This page is not in any of our buckets.">
+  <Nav />
+  <main id="main" class="missing container">
+    <img class="bob" src={mascot.src} alt="The Octobucket octopus peering into its bucket" width={320} height={300} loading="eager" />
+    <p class="code">404 · NoSuchKey</p>
+    <h1>This bucket is empty.</h1>
+    <p class="lead">The octopus checked every arm and every version. The page you are looking for is not here.</p>
+    <a class="btn btn-primary" href={`${base}/`}>Back to the start</a>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .missing {
+    padding-top: 32px;
+    padding-bottom: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .missing :global(img) {
+    width: 320px;
+    max-width: 80%;
+    height: auto;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--purple-deep);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--purple-tint);
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 72px);
+  }
+
+  .lead {
+    color: var(--text-muted);
+    font-size: 18px;
+    max-width: 30em;
+    margin-bottom: 8px;
+  }
+</style>

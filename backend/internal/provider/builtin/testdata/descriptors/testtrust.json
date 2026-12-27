@@ -1,0 +1,46 @@
+{
+  "id": "testtrust",
+  "kind": "testdir",
+  "name": {
+    "key": "provider.testtrust.name",
+    "text": "Test folder with an identity"
+  },
+  "hint": {
+    "key": "provider.testtrust.hint",
+    "text": "A local folder whose identity is trusted on first use (debug only)"
+  },
+  "badge": "TT",
+  "form": [
+    {
+      "id": "root",
+      "type": "path",
+      "label": {
+        "key": "field.testdir.root",
+        "text": "Folder"
+      },
+      "placeholder": "/home/user/data",
+      "required": true
+    },
+    {
+      "id": "token",
+      "type": "password",
+      "label": {
+        "key": "field.testdir.token",
+        "text": "Token (optional)"
+      },
+      "secret": true
+    },
+    {
+      "id": "hostKey",
+      "type": "pin",
+      "label": {
+        "key": "field.testtrust.hostKey",
+        "text": "Server identity"
+      },
+      "clear": {
+        "key": "field.testtrust.hostKey.clear",
+        "text": "Forget the identity"
+      }
+    }
+  ]
+}

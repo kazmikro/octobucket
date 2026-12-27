@@ -1,0 +1,212 @@
+---
+import mascot from '../assets/octobucket-icon.svg';
+
+interface StageCard {
+  x: number;
+  y: number;
+  name: string;
+  provider: string;
+  tone: 'purple' | 'amber';
+  kind: 'bucket' | 'folder';
+  delay: string;
+}
+
+const cards: StageCard[] = [
+  { x: 30, y: 118, name: 'invoices', provider: 'AWS S3', tone: 'purple', kind: 'bucket', delay: '0s' },
+  { x: 30, y: 328, name: 'photos', provider: 'Hetzner', tone: 'purple', kind: 'bucket', delay: '1.1s' },
+  { x: 790, y: 118, name: 'archive', provider: 'Cloudflare R2', tone: 'amber', kind: 'bucket', delay: '0.6s' },
+  { x: 790, y: 328, name: 'public_html', provider: 'FTPS', tone: 'amber', kind: 'folder', delay: '1.7s' },
+];
+
+const inbound = [
+  { id: 'pl1', d: 'M210 150 C330 150 380 250 470 290', dur: '3s', begin: '0s' },
+  { id: 'pl2', d: 'M210 360 C320 360 380 320 470 300', dur: '3.4s', begin: '1.2s' },
+];
+
+const outbound = [
+  { id: 'pr1', d: 'M640 280 C700 220 720 150 790 150', dur: '2.8s', begin: '0.6s' },
+  { id: 'pr2', d: 'M640 300 C700 340 730 360 790 360', dur: '3.2s', begin: '1.8s' },
+];
+
+const tones = {
+  purple: { body: '#9140B0', rim: '#6B2385', line: '#EFE6F3' },
+  amber: { body: '#FFA70D', rim: '#E08A00', line: '#FFE3B0' },
+};
+---
+
+<section class="stage-wrap container" aria-label="Octobucket moves files between storage providers">
+  <div class="stage">
+    <svg viewBox="0 0 1000 560" role="img" aria-label="Files travel from AWS S3 and Hetzner into the octopus’s bucket and on to Cloudflare R2 and an FTPS server">
+      <g class="spin">
+        <circle cx="500" cy="250" r="262" fill="none" stroke="#EFE6F3" stroke-width="2" stroke-dasharray="2 10"></circle>
+        <circle cx="762" cy="250" r="6" fill="#FFA70D"></circle>
+        <circle cx="238" cy="250" r="5" fill="#C084FC"></circle>
+      </g>
+      <g class="spin-reverse">
+        <circle cx="500" cy="250" r="214" fill="none" stroke="#F5EDFA" stroke-width="18"></circle>
+        <circle cx="500" cy="36" r="5" fill="#9140B0"></circle>
+      </g>
+
+      <g class="side">
+        {inbound.map((p) => <path id={p.id} d={p.d} fill="none" stroke="#E7D5F0" stroke-width="6" stroke-linecap="round"></path>)}
+        {outbound.map((p) => <path id={p.id} d={p.d} fill="none" stroke="#FFE3B0" stroke-width="6" stroke-linecap="round"></path>)}
+        <g fill="none" stroke-width="2.5" stroke-linecap="round" class="dash">
+          {inbound.map((p) => <path d={p.d} stroke="#9140B0"></path>)}
+          {outbound.map((p) => <path d={p.d} stroke="#E08A00"></path>)}
+        </g>
+        <g class="motion-only">
+          {inbound.map((p) => (
+            <g>
+              <rect x="-9" y="-11" width="18" height="22" rx="3" fill="#FFFFFF" stroke="#9140B0" stroke-width="2.5"></rect>
+              <path d="M-4 -4 h8 M-4 1 h8 M-4 6 h5" stroke="#9140B0" stroke-width="1.8"></path>
+              <animateMotion dur={p.dur} begin={p.begin} repeatCount="indefinite">
+                <mpath href={`#${p.id}`}></mpath>
+              </animateMotion>
+            </g>
+          ))}
+          {outbound.map((p) => (
+            <g>
+              <rect x="-9" y="-11" width="18" height="22" rx="3" fill="#FFF4DE" stroke="#E08A00" stroke-width="2.5"></rect>
+              <path d="M-4 -4 h8 M-4 1 h8 M-4 6 h5" stroke="#E08A00" stroke-width="1.8"></path>
+              <animateMotion dur={p.dur} begin={p.begin} repeatCount="indefinite">
+                <mpath href={`#${p.id}`}></mpath>
+              </animateMotion>
+            </g>
+          ))}
+        </g>
+
+        {cards.map((c) => {
+          const t = tones[c.tone];
+          const ix = c.x + 30;
+          const iy = c.y + 19;
+          return (
+            <g class="float" style={`animation-delay: ${c.delay}`}>
+              <rect x={c.x} y={c.y} width="180" height="64" rx="18" fill="#FFFFFF" stroke={t.line} stroke-width="2"></rect>
+              {c.kind === 'bucket' ? (
+                <g>
+                  <path d={`M${ix - 12} ${iy} L${ix - 9} ${iy + 23} Q${ix} ${iy + 27} ${ix + 9} ${iy + 23} L${ix + 12} ${iy} Z`} fill={t.body}></path>
+                  <ellipse cx={ix} cy={iy} rx="12" ry="3.8" fill={t.rim}></ellipse>
+                </g>
+              ) : (
+                <rect x={ix - 11} y={iy + 1} width="22" height="22" rx="5" fill="none" stroke={t.rim} stroke-width="3"></rect>
+              )}
+              <text x={c.x + 54} y={c.y + 28} class="card-name">{c.name}</text>
+              <text x={c.x + 54} y={c.y + 48} class="card-provider">{c.provider}</text>
+            </g>
+          );
+        })}
+
+        <g class="float" style="animation-delay: 0.9s">
+          <rect x="150" y="470" width="210" height="44" rx="22" fill="#EDF6F1"></rect>
+          <circle cx="174" cy="492" r="9" fill="#15803D"></circle>
+          <path d="M169.5 492 l3 3 l6 -6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <text x="192" y="497" class="pill" fill="#14532D">dry run · 3 to delete</text>
+        </g>
+        <g class="float" style="animation-delay: 2.1s">
+          <rect x="650" y="470" width="200" height="44" rx="22" fill="#F5EDFA"></rect>
+          <path d="M670 492 v-4 a6 6 0 0 1 12 0 v4" fill="none" stroke="#7A2E9A" stroke-width="2.4"></path>
+          <rect x="667" y="491" width="18" height="12" rx="3" fill="#7A2E9A"></rect>
+          <text x="694" y="497" class="pill" fill="#5B1F75">SSE-C · verified</text>
+        </g>
+      </g>
+
+      <g fill="#FFA70D">
+        <path class="twinkle" d="M300 70 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"></path>
+        <path class="twinkle" style="animation-delay: 1.4s" d="M720 440 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"></path>
+      </g>
+      <g fill="#C084FC">
+        <path class="twinkle" style="animation-delay: 0.7s" d="M700 52 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z"></path>
+        <path class="twinkle" style="animation-delay: 2s" d="M262 420 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"></path>
+      </g>
+    </svg>
+    <div class="mascot">
+      <img class="bob" src={mascot.src} alt="The Octobucket octopus hugging an orange bucket" width={505} height={473} loading="eager" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage-wrap {
+    max-width: 1100px;
+    padding-top: 8px;
+    padding-bottom: 24px;
+  }
+
+  .stage {
+    position: relative;
+  }
+
+  .stage svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .mascot {
+    position: absolute;
+    left: 28%;
+    top: 4%;
+    width: 44%;
+    pointer-events: none;
+  }
+
+  .mascot :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .spin {
+    transform-origin: 500px 250px;
+    animation: spin 70s linear infinite;
+  }
+
+  .spin-reverse {
+    transform-origin: 500px 250px;
+    animation: spin 100s linear infinite reverse;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .card-name {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 16px;
+    fill: var(--plum);
+  }
+
+  .card-provider {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    fill: var(--text-faint);
+  }
+
+  .pill {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .side {
+      display: none;
+    }
+
+    .stage svg {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+
+    .mascot {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 82%;
+      margin: 0 auto;
+      padding: 4% 0;
+    }
+  }
+</style>

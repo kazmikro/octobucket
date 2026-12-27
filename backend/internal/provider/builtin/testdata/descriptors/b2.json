@@ -1,0 +1,190 @@
+{
+  "id": "b2",
+  "kind": "s3",
+  "name": {
+    "key": "provider.b2.name",
+    "text": "Backblaze B2"
+  },
+  "hint": {
+    "key": "provider.b2.hint",
+    "text": "S3-compatible API"
+  },
+  "badge": "B2",
+  "keysUrl": "https://www.backblaze.com/docs/cloud-storage-create-and-manage-app-keys",
+  "form": [
+    {
+      "id": "region",
+      "type": "choice",
+      "label": {
+        "key": "field.s3.region",
+        "text": "Region"
+      },
+      "choices": [
+        {
+          "id": "us-west-000",
+          "label": {
+            "key": "",
+            "text": "us-west-000 · US West (000)"
+          }
+        },
+        {
+          "id": "us-west-001",
+          "label": {
+            "key": "",
+            "text": "us-west-001 · US West (001)"
+          }
+        },
+        {
+          "id": "us-west-002",
+          "label": {
+            "key": "",
+            "text": "us-west-002 · US West (002)"
+          }
+        },
+        {
+          "id": "us-west-004",
+          "label": {
+            "key": "",
+            "text": "us-west-004 · US West (004)"
+          }
+        },
+        {
+          "id": "us-east-005",
+          "label": {
+            "key": "",
+            "text": "us-east-005 · US East (005)"
+          }
+        },
+        {
+          "id": "eu-central-003",
+          "label": {
+            "key": "",
+            "text": "eu-central-003 · EU Central (003)"
+          }
+        },
+        {
+          "id": "ca-east-006",
+          "label": {
+            "key": "",
+            "text": "ca-east-006 · Canada East (006)"
+          }
+        }
+      ],
+      "editable": true,
+      "default": "us-west-004",
+      "half": true
+    },
+    {
+      "id": "endpoint",
+      "type": "url",
+      "label": {
+        "key": "field.s3.endpoint",
+        "text": "Endpoint"
+      },
+      "placeholder": "https://s3.example.com",
+      "half": true,
+      "monospace": true,
+      "derived": {
+        "hint": {
+          "key": "field.s3.endpoint.derived",
+          "text": "Filled in from the region."
+        },
+        "edit": {
+          "key": "field.s3.endpoint.edit",
+          "text": "Edit the endpoint by hand"
+        }
+      }
+    },
+    {
+      "id": "accessKeyId",
+      "type": "text",
+      "label": {
+        "key": "field.s3.accessKeyId",
+        "text": "Access Key ID"
+      },
+      "required": true,
+      "section": "keys",
+      "half": true,
+      "monospace": true
+    },
+    {
+      "id": "secretAccessKey",
+      "type": "password",
+      "label": {
+        "key": "field.s3.secretAccessKey",
+        "text": "Secret Access Key"
+      },
+      "required": true,
+      "secret": true,
+      "section": "keys",
+      "half": true
+    },
+    {
+      "id": "sessionToken",
+      "type": "password",
+      "label": {
+        "key": "field.s3.sessionToken",
+        "text": "Session Token"
+      },
+      "placeholderText": {
+        "key": "field.s3.sessionToken.placeholder",
+        "text": "Only for temporary credentials"
+      },
+      "secret": true,
+      "section": "advanced",
+      "clear": {
+        "key": "field.s3.sessionToken.clear",
+        "text": "Remove the stored session token"
+      }
+    },
+    {
+      "id": "pathStyle",
+      "type": "bool",
+      "label": {
+        "key": "field.s3.pathStyle",
+        "text": "Path-style addressing (endpoint/bucket/key)"
+      },
+      "default": true,
+      "section": "advanced"
+    },
+    {
+      "id": "caCert",
+      "type": "pem",
+      "label": {
+        "key": "field.s3.caCert",
+        "text": "Custom CA (PEM)"
+      },
+      "section": "advanced"
+    },
+    {
+      "id": "insecureTls",
+      "type": "bool",
+      "label": {
+        "key": "field.s3.insecureTls",
+        "text": "Do not verify the TLS certificate"
+      },
+      "section": "advanced",
+      "warning": {
+        "key": "field.s3.insecureTls.warning",
+        "text": "Anyone between you and the server could read or change your data. Prefer adding the server's CA certificate instead."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "keys",
+      "title": {
+        "key": "section.s3.keys",
+        "text": "Access Keys"
+      }
+    },
+    {
+      "id": "advanced",
+      "title": {
+        "key": "section.s3.advanced",
+        "text": "Advanced: session token, addressing, TLS"
+      },
+      "collapsed": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# The host keys are copied in by entrypoint.sh (HOST_KEYS).
+Include /etc/ssh/sshd_config.d/*.conf
+PermitRootLogin no
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthorizedKeysFile /etc/ssh/authorized_keys/%u
+Subsystem sftp internal-sftp
+# No shell: what a hosting provider's SFTP-only account offers. Clients
+# must not rely on remote commands (rclone: shell_type none).
+ForceCommand internal-sftp
+PermitTTY no
+AllowTcpForwarding no
+AllowAgentForwarding no
+X11Forwarding no
+MaxSessions 10
+# OpenSSH 9.8+ holds back a source address after failed or missing logins;
+# the tests refuse servers before logging in and try wrong passwords on
+# purpose, all from one address, and the health check connects without one.
+PerSourcePenalties no
+LogLevel VERBOSE

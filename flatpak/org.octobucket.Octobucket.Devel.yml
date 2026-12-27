@@ -1,0 +1,88 @@
+# Flatpak manifest (development build).
+#
+#   make flatpak          build + install for the current user
+#   make flatpak-smoke    checks inside the sandbox (needs `make rustfs-up`)
+#
+# Before Flathub:
+#   - final app id (also OCTOBUCKET_APP_ID in frontend/CMakeLists.txt)
+#   - Go modules must be vendored or listed as sources (flatpak-go-mod):
+#     Flathub builds have no network; here octod uses --share=network
+#   - homepage / developer in the metainfo
+id: org.octobucket.Octobucket.Devel
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.golang
+command: octobucket
+finish-args:
+  - --share=network                       # S3 endpoints
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.secrets   # Secret Service (KWallet / GNOME Keyring)
+  - --talk-name=org.freedesktop.Notifications
+  # Sync jobs keep local folders across restarts (rclone needs real paths);
+  # single-file uploads/downloads go through the FileChooser portal.
+  - --filesystem=home
+cleanup:
+  - /include
+  - /lib/cmake
+  - '*.a'
+
+modules:
+  - name: rclone
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 rclone /app/bin/rclone
+      - install -Dm644 COPYING /app/share/licenses/rclone/COPYING
+    sources:
+      - type: archive
+        only-arches: [x86_64]
+        url: https://downloads.rclone.org/v1.73.5/rclone-v1.73.5-linux-amd64.zip
+        sha256: 932cf4b7484de74d82b4875488e0009469fd21f9904673385184520fe11a1bf0
+      - type: archive
+        only-arches: [aarch64]
+        url: https://downloads.rclone.org/v1.73.5/rclone-v1.73.5-linux-arm64.zip
+        sha256: 8d465c921d95b2f54c5f2e79b24c97742ebc2082a0b8709a686361bed5ba7932
+      - type: file # the release zip has no license file
+        url: https://raw.githubusercontent.com/rclone/rclone/v1.73.5/COPYING
+        sha256: 8cd2e9e750b90a04b7d82dbbca3930c696ae0309d7c10464f90a44f45754cd04
+
+  - name: octod
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/golang/bin
+      build-args:
+        - --share=network # go mod download (local builds only, see above)
+      env:
+        GOPATH: /run/build/octod/.go
+        GOCACHE: /run/build/octod/.cache
+        GOTOOLCHAIN: local
+        CGO_ENABLED: '0'
+        GOFLAGS: -modcacherw # build dir must stay removable
+    build-commands:
+      - go build -trimpath -ldflags "-X main.version=0.1.0-flatpak" -o octod ./cmd/octod
+      - install -Dm755 octod /app/libexec/octobucket/octod
+    sources:
+      - type: dir
+        path: ../backend
+        skip:
+          - internal/itest
+
+  - name: octobucket
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_TESTING=OFF
+      - -DOCTOD_INSTALL_PATH=/app/libexec/octobucket/octod # where the octod module installs it
+    post-install:
+      - install -Dm644 LICENSE NOTICE -t /app/share/licenses/octobucket
+    sources:
+      - type: file
+        path: ../LICENSE
+      - type: file
+        path: ../NOTICE
+      - type: dir
+        path: ../frontend

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "indentation": { "spaces": 4 },
+  "lineLength": 140,
+  "tabWidth": 4,
+  "maximumBlankLines": 1,
+  "respectsExistingLineBreaks": true,
+  "lineBreakBeforeEachArgument": false,
+  "indentSwitchCaseLabels": false,
+  "multiElementCollectionTrailingCommas": true,
+  "rules": {
+    "OrderedImports": false,
+    "UseLetInEveryBoundCaseVariable": false,
+    "NoBlockComments": false,
+    "AlwaysUseLowerCamelCase": false,
+    "ReplaceForEachWithForLoop": false,
+    "UseSynthesizedInitializer": false,
+    "NeverForceUnwrap": false,
+    "NeverUseForceTry": false,
+    "NeverUseImplicitlyUnwrappedOptionals": false,
+    "AllPublicDeclarationsHaveDocumentation": false
+  }
+}

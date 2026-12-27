@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 -25 1090 1090" width="24" height="24" role="img" aria-labelledby="title"><title id="title">Octobucket — friendly icon</title><desc>Clean vector reconstruction with smooth cubic curves and native SVG gradients. Transparent background. Wordmark and protocol labels are outlined.</desc><g id="mascot" transform="translate(0 0)"><defs>
+  <radialGradient id="head-fill" gradientUnits="userSpaceOnUse" cx="487" cy="166" r="475" gradientTransform="translate(0 -35) scale(1 1.13)">
+    <stop stop-color="#C983FF" /><stop offset=".44" stop-color="#AE5DF1" /><stop offset=".74" stop-color="#8B3ACB" /><stop offset="1" stop-color="#4A167A" />
+  </radialGradient>
+  <linearGradient id="torso-fill" x1="330" y1="470" x2="635" y2="860" gradientUnits="userSpaceOnUse"><stop stop-color="#B15BED" /><stop offset=".44" stop-color="#7D32BF" /><stop offset="1" stop-color="#42126F" /></linearGradient>
+  <radialGradient id="curl-fill" cx="946" cy="204" r="280" gradientUnits="userSpaceOnUse"><stop stop-color="#D293FF" /><stop offset=".3" stop-color="#B269EF" /><stop offset=".66" stop-color="#8335C6" /><stop offset="1" stop-color="#4E197E" /></radialGradient>
+  <linearGradient id="curl-inner" x1="874" y1="210" x2="887" y2="406" gradientUnits="userSpaceOnUse"><stop stop-color="#622394" /><stop offset=".55" stop-color="#6E28A9" /><stop offset="1" stop-color="#4B167D" /></linearGradient>
+  <radialGradient id="left-loop-fill" cx="233" cy="562" r="285" gradientUnits="userSpaceOnUse"><stop stop-color="#D58FFF" /><stop offset=".32" stop-color="#AF61EC" /><stop offset=".63" stop-color="#8B3DCF" /><stop offset="1" stop-color="#4F1A85" /></radialGradient>
+  <radialGradient id="right-loop-fill" cx="1090" cy="482" r="225" gradientUnits="userSpaceOnUse"><stop stop-color="#CF8CFF" /><stop offset=".4" stop-color="#AB5DE7" /><stop offset=".74" stop-color="#7B31B8" /><stop offset="1" stop-color="#451473" /></radialGradient>
+  <linearGradient id="rear-fill" x1="880" y1="680" x2="880" y2="980" gradientUnits="userSpaceOnUse"><stop stop-color="#9C4BDC" /><stop offset=".5" stop-color="#7028AE" /><stop offset="1" stop-color="#431376" /></linearGradient>
+  <radialGradient id="left-front-fill" cx="388" cy="683" r="360" gradientUnits="userSpaceOnUse" gradientTransform="translate(69 -115) scale(.83 1.15)"><stop stop-color="#CE8BFA" /><stop offset=".35" stop-color="#B165E9" /><stop offset=".7" stop-color="#8C3CC6" /><stop offset="1" stop-color="#542080" /></radialGradient>
+  <linearGradient id="front-fill" x1="680" y1="685" x2="680" y2="958" gradientUnits="userSpaceOnUse"><stop stop-color="#CF8CFF" /><stop offset=".23" stop-color="#B36BEC" /><stop offset=".52" stop-color="#9146D5" /><stop offset=".8" stop-color="#6A2BA9" /><stop offset="1" stop-color="#471777" /></linearGradient>
+  <radialGradient id="bucket-fill" cx="773" cy="620" r="375" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 -70) scale(1 1.1)"><stop stop-color="#FFB92D" /><stop offset=".48" stop-color="#FF990A" /><stop offset=".8" stop-color="#F57800" /><stop offset="1" stop-color="#D54D00" /></radialGradient>
+  <linearGradient id="rim-wall" x1="0" y1="30" x2="0" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC831" /><stop offset=".44" stop-color="#FFCF43" /><stop offset="1" stop-color="#FFAD16" /></linearGradient>
+  <linearGradient id="rim-top" x1="0" y1="-48" x2="0" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD95C" /><stop offset=".55" stop-color="#FFE58A" /><stop offset="1" stop-color="#FFC836" /></linearGradient>
+  <linearGradient id="bucket-inside" x1="-80" y1="-34" x2="75" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#FF9404" /><stop offset=".5" stop-color="#EB6800" /><stop offset="1" stop-color="#C95100" /></linearGradient>
+  <linearGradient id="handle-fill" x1="627" y1="576" x2="866" y2="756" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE58B" /><stop offset=".4" stop-color="#FFD650" /><stop offset=".77" stop-color="#FFD45A" /><stop offset="1" stop-color="#F8B51F" /></linearGradient>
+  <radialGradient id="anchor-fill" cx="616" cy="583" r="48" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE9A0" /><stop offset=".5" stop-color="#FFD452" /><stop offset="1" stop-color="#F6A51B" /></radialGradient>
+  <linearGradient id="head-glint" x1="324" y1="100" x2="376" y2="168" gradientUnits="userSpaceOnUse"><stop stop-color="#F1C5FF" stop-opacity=".95" /><stop offset="1" stop-color="#E6AEFF" stop-opacity=".72" /></linearGradient>
+  <radialGradient id="sucker-fill"><stop stop-color="#D99CFF" /><stop offset="1" stop-color="#C077F0" /></radialGradient>
+  <radialGradient id="soft-light"><stop stop-color="#F2C1FF" stop-opacity=".6" /><stop offset=".65" stop-color="#E1A5FF" stop-opacity=".23" /><stop offset="1" stop-color="#E1A5FF" stop-opacity="0" /></radialGradient>
+  <path id="curl-shape" d="M770 442 C800 392 848 360 887 333 C931 303 950 261 927 227 C910 203 884 209 872 229 C867 239 871 250 879 253 C855 273 816 258 809 235 C796 194 842 144 895 142 C968 137 1026 187 1041 251 C1061 340 1004 404 946 441 L821 478 Z" />
+  <path id="left-loop-shape" d="M422 485 C325 470 219 520 165 604 C117 675 121 767 182 808 C214 830 255 840 287 820 L287 754 C242 772 215 746 216 710 C215 663 264 625 318 623 L389 608 Z" />
+  <path id="right-loop-shape" d="M997 403 C1093 402 1165 480 1148 572 C1134 656 1101 712 942 750 L935 673 C1029 657 1075 618 1074 571 C1074 531 1049 505 998 499 Z" />
+  <path id="left-front-shape" d="M537 453 C533 505 504 543 463 578 C407 624 362 679 341 739 C322 795 339 852 380 894 C428 943 504 963 574 954 L699 961 C627 1009 534 1006 453 973 C354 943 292 887 282 809 C268 729 310 657 366 604 C430 543 511 511 537 453 Z" />
+  <path id="front-shape" d="M342 812 C356 736 409 693 467 682 C538 666 600 690 656 730 C728 777 785 828 859 851 C931 874 986 863 1025 833 C1035 819 1044 815 1052 824 C1074 854 1043 910 999 930 C976 944 946 950 918 947 C833 956 771 916 698 858 C631 806 585 770 534 769 C492 769 471 795 473 828 C443 868 391 860 342 812 Z" />
+  <radialGradient id="head-shadow"><stop stop-color="#35105E" stop-opacity=".7" /><stop offset="1" stop-color="#35105E" stop-opacity="0" /></radialGradient>
+  </defs>
+<g id="mascot-art">
+  <use href="#curl-shape" fill="url(#curl-fill)" />
+  <path d="M880 253 C867 237 879 216 896 214 C927 207 947 237 936 265 C924 302 864 331 815 384 L783 440 C846 413 909 376 947 332 C986 288 986 237 963 209 C947 189 919 181 896 187 C855 197 839 231 854 249 C861 257 871 259 880 253 Z" fill="url(#curl-inner)" />
+  <use href="#left-loop-shape" fill="url(#left-loop-fill)" />
+  <use href="#right-loop-shape" fill="url(#right-loop-fill)" />
+  <path d="M919 670 C1007 698 1061 810 1024 889 C998 949 930 975 857 956 C821 947 806 926 790 904 L818 861 C853 911 917 924 953 895 C982 868 969 817 930 795 L885 749 Z" fill="url(#rear-fill)" />
+  <path d="M400 856 C447 849 475 899 540 934 C592 961 647 964 702 947 L783 934 C743 984 687 1007 598 1007 C498 1013 447 983 403 950 C365 921 363 882 400 856 Z" fill="url(#rear-fill)" />
+  <path d="M435 427 C532 433 591 485 614 580 L665 806 C624 882 545 927 464 939 C390 928 321 871 316 801 C304 710 359 598 423 540 Z" fill="url(#torso-fill)" />
+  <path d="M400 435 C454 435 500 451 513 492 L456 580 L377 577 C412 530 411 482 400 435 Z" fill="url(#torso-fill)" />
+  <path id="head" d="M429 46 C551 13 638 54 698 130 C719 160 737 190 750 220 C783 244 807 288 790 334 C783 358 776 390 779 424 C742 444 675 452 610 484 C576 500 550 520 520 551 L439 601 C422 580 411 559 423 540 C444 520 471 498 476 477 C481 455 459 442 432 441 C393 445 363 452 327 439 C251 418 208 378 202 318 C184 245 236 155 310 101 C347 72 400 54 429 46 Z" fill="url(#head-fill)" />
+  <use href="#left-front-shape" fill="url(#left-front-fill)" />
+  <path id="bucket-body" d="M542 526 C689 506 859 478 992 454 L936 863 C930 905 894 932 843 934 C754 941 671 941 619 905 C598 887 592 851 585 809 Z" fill="url(#bucket-fill)" />
+  <g id="bucket-rim" transform="translate(765 477) rotate(-9)">
+    <path d="M-243 0 C-243 25-134 45 0 45 C134 45 243 25 243 0 L243 18 C243 43 134 63 0 63 C-134 63-243 43-243 18 Z" fill="url(#rim-wall)" />
+    <ellipse rx="243" ry="45" fill="url(#rim-top)" />
+    <ellipse cy="-7" rx="211" ry="29" fill="url(#bucket-inside)" />
+  </g>
+  <path d="M630 605 C663 680 735 748 816 737 C915 724 978 663 996 558" fill="none" stroke="#CF6400" stroke-opacity=".22" stroke-width="35" stroke-linecap="round" />
+  <circle cx="626" cy="597" r="34" fill="url(#anchor-fill)" />
+  <circle cx="626" cy="597" r="11" fill="#F8A018" />
+  <path id="bucket-handle" d="M630 605 C663 673 735 737 816 724 C915 710 978 650 996 550" fill="none" stroke="url(#handle-fill)" stroke-width="29" stroke-linecap="round" />
+  <path d="M639 611 C674 675 744 727 816 715 C902 704 966 650 984 583" fill="none" stroke="#FFE492" stroke-opacity=".58" stroke-width="5" stroke-linecap="round" />
+  <use href="#front-shape" fill="url(#front-fill)" />
+  <g id="suckers" fill="url(#sucker-fill)">
+    <ellipse cx="1022" cy="297" rx="12" ry="17" transform="rotate(13 1022 297)" />
+    <ellipse cx="1004" cy="344" rx="14" ry="20" transform="rotate(27 1004 344)" />
+    <ellipse cx="188" cy="601" rx="17" ry="23" transform="rotate(24 188 601)" />
+    <ellipse cx="169" cy="668" rx="14" ry="20" transform="rotate(12 169 668)" />
+    <ellipse cx="340" cy="825" rx="20" ry="28" transform="rotate(-25 340 825)" />
+    <ellipse cx="380" cy="874" rx="17" ry="23" transform="rotate(-30 380 874)" />
+    <ellipse cx="1121" cy="550" rx="14" ry="20" transform="rotate(6 1121 550)" />
+    <ellipse cx="1108" cy="601" rx="12" ry="17" transform="rotate(22 1108 601)" />
+  </g>
+  <ellipse cx="355" cy="133" rx="88" ry="32" transform="rotate(-30 355 133)" fill="url(#head-glint)" />
+  <circle cx="281" cy="206" r="19" fill="#DF9DFF" fill-opacity=".83" />
+  <g id="happy-eyes" fill="none" stroke="#491465" stroke-linecap="round">
+    <path d="M520 373 C528 321 582 303 619 358" stroke-width="23" />
+    <path d="M694 339 C702 290 742 287 759 325" stroke-width="21" />
+  </g>
+</g>
+</g></svg>

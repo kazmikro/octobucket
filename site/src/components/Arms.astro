@@ -1,0 +1,88 @@
+---
+import { arms } from '../data/arms';
+---
+
+<section id="arms" class="arms container">
+  <div class="head">
+    <h2 class="section-title">Eight arms, eight jobs.</h2>
+    <p class="section-lead">Everything you used to juggle between a file manager, rclone and the provider’s console.</p>
+  </div>
+  <ul class="grid">
+    {arms.map((arm) => (
+      <li class:list={['tile', arm.tone]}>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d={arm.icon}></path>
+        </svg>
+        <h3>{arm.title}</h3>
+        <p>{arm.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .arms {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .head {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .head p {
+    max-width: 34em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tile {
+    border-radius: 24px;
+    border: 2px solid var(--purple-line);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tile:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 0 14px 30px -16px rgba(122, 46, 154, 0.45);
+  }
+
+  .tile svg {
+    stroke: var(--purple);
+  }
+
+  .tile.amber {
+    border-color: var(--amber-line);
+  }
+
+  .tile.amber svg {
+    stroke: var(--amber-ink);
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: 21px;
+  }
+
+  .tile p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+</style>
