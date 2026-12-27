@@ -9,11 +9,14 @@ and run sync jobs.
 The path of `octod` depends on the installation (`build/bin/octod` in a development build):
 
 ```sh
-claude mcp add octobucket -- /usr/libexec/octobucket/octod mcp
 # Flatpak
-claude mcp add octobucket -- flatpak run --command=/app/libexec/octobucket/octod \
-    io.github.kazmikro.octobucket mcp
+claude mcp add --scope user octobucket -- \
+    flatpak run --command=/app/libexec/octobucket/octod io.github.kazmikro.octobucket mcp
+# installed from source
+claude mcp add --scope user octobucket -- /usr/libexec/octobucket/octod mcp
 ```
+
+`--scope user` adds the server for all projects; without it, only for the current folder.
 
 Any other MCP client starts the same command. Connections and encryption keys are added in the
 application, not by the agent: secrets must not pass through a model.

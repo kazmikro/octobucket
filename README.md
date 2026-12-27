@@ -81,10 +81,15 @@ make run
 ### Connect an AI agent
 
 ```sh
-claude mcp add octobucket -- "$PWD/build/bin/octod" mcp
+# Flatpak
+claude mcp add --scope user octobucket -- \
+    flatpak run --command=/app/libexec/octobucket/octod io.github.kazmikro.octobucket mcp
+# built from source
+claude mcp add --scope user octobucket -- "$PWD/build/bin/octod" mcp
 ```
 
-Setup for Flatpak, the list of tools and how confirmation works: [docs/mcp.md](docs/mcp.md).
+`--scope user` adds it for all your projects. The list of tools and how confirmation works:
+[docs/mcp.md](docs/mcp.md).
 
 ## Learn more
 
