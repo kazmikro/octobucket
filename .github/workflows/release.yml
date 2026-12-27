@@ -1,0 +1,94 @@
+name: Release
+
+# A tag vX.Y.Z publishes the Flatpak: signed bundles in a GitHub release and
+# the repository on the website. See CONTRIBUTING.md, "Releases".
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  check:
+    name: Check the signing key
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: The key is set
+        env:
+          HAS_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != true ]; then
+            echo "::error::Secret FLATPAK_GPG_PRIVATE_KEY is not set, see CONTRIBUTING.md"
+            exit 1
+          fi
+      - id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build
+    needs: check
+    uses: ./.github/workflows/flatpak.yml
+    with:
+      version: ${{ needs.check.outputs.version }}
+
+  publish:
+    name: Sign and publish
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write # starts pages.yml
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Flatpak
+        run: sudo apt-get update && sudo apt-get install -y flatpak ostree
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: flatpak-repo-*
+          merge-multiple: true
+      - name: Unpack
+        run: |
+          for arch in x86_64 aarch64; do
+            mkdir "in-$arch"
+            tar -xf "repo-$arch.tar" -C "in-$arch"
+          done
+      - name: Sign
+        env:
+          PRIVATE_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+        run: |
+          GNUPGHOME=$(mktemp -d)
+          export GNUPGHOME
+          trap 'gpgconf --kill all; rm -rf "$GNUPGHOME"' EXIT
+          gpg --batch --import <<<"$PRIVATE_KEY"
+          GPG_KEY=$(gpg --batch --list-secret-keys --with-colons | awk -F: '/^fpr/ {print $10; exit}')
+          export GPG_KEY
+          scripts/flatpak-repo.sh "$VERSION" out in-x86_64/repo in-aarch64/repo
+          tar -cf out/octobucket-flatpak-repo.tar -C out/site .
+      - name: Create the release
+        run: |
+          cat > notes.md <<'EOF'
+          Install, with updates:
+
+          ```sh
+          flatpak install --user https://kazmikro.github.io/octobucket/octobucket.flatpakref
+          ```
+
+          The `.flatpak` files below are the same application for a manual download.
+          `octobucket-flatpak-repo.tar` is the repository the website serves; you do not need it.
+
+          The application lock is not available in the Flatpak.
+          EOF
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Octobucket $VERSION" \
+            --notes-file notes.md --generate-notes \
+            out/*.flatpak out/octobucket-flatpak-repo.tar
+      # On main: the github-pages environment does not accept tags.
+      - name: Update the website
+        run: gh workflow run pages.yml --ref main

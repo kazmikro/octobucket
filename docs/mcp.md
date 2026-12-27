@@ -12,7 +12,7 @@ The path of `octod` depends on the installation (`build/bin/octod` in a developm
 claude mcp add octobucket -- /usr/libexec/octobucket/octod mcp
 # Flatpak
 claude mcp add octobucket -- flatpak run --command=/app/libexec/octobucket/octod \
-    org.octobucket.Octobucket.Devel mcp
+    io.github.kazmikro.octobucket mcp
 ```
 
 Any other MCP client starts the same command. Connections and encryption keys are added in the

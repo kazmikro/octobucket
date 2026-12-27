@@ -5,16 +5,35 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # release.yml: the same build with the version of the tag, exported as a
+  # repository for signing.
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
 
 env:
-  APP_ID: org.octobucket.Octobucket.Devel
-  MANIFEST: flatpak/org.octobucket.Octobucket.Devel.yml
-  BUNDLE: octobucket-devel-x86_64.flatpak
+  APP_ID: io.github.kazmikro.octobucket
+  MANIFEST: flatpak/io.github.kazmikro.octobucket.yml
+  VERSION: ${{ inputs.version }}
+  BRANCH: ${{ inputs.version && 'stable' || 'master' }}
 
 jobs:
   flatpak:
-    name: Build Flatpak bundle
-    runs-on: ubuntu-24.04
+    name: Build Flatpak (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
       # The runner's preinstalled toolchains, mounted to be deleted: the KDE
@@ -38,21 +57,37 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: .flatpak-builder
-          key: flatpak-builder-x86_64-${{ hashFiles('flatpak/**') }}-${{ github.sha }}
+          key: flatpak-builder-${{ matrix.arch }}-${{ hashFiles('flatpak/**') }}-${{ github.sha }}
           restore-keys: |
-            flatpak-builder-x86_64-${{ hashFiles('flatpak/**') }}-
-            flatpak-builder-x86_64-
+            flatpak-builder-${{ matrix.arch }}-${{ hashFiles('flatpak/**') }}-
+            flatpak-builder-${{ matrix.arch }}-
+      - name: Set the release version
+        if: inputs.version
+        run: |
+          sed -i "s/OCTOBUCKET_VERSION: .*/OCTOBUCKET_VERSION: '$VERSION'/" "$MANIFEST"
+          grep -F "OCTOBUCKET_VERSION: '$VERSION'" "$MANIFEST"
       - name: Build
         run: >
           flatpak-builder --repo=repo --disable-rofiles-fuse --install-deps-from=flathub
-          --force-clean --default-branch=master --arch=x86_64 --ccache
+          --force-clean --default-branch="$BRANCH" --arch=${{ matrix.arch }} --ccache
           flatpak_app "$MANIFEST"
       - name: Bundle
+        if: ${{ !inputs.version }}
         run: >
-          flatpak build-bundle repo "$BUNDLE"
+          flatpak build-bundle repo octobucket-devel-${{ matrix.arch }}.flatpak
           --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
-          --arch=x86_64 "$APP_ID" master
+          --arch=${{ matrix.arch }} "$APP_ID" "$BRANCH"
       - uses: actions/upload-artifact@v7
+        if: ${{ !inputs.version }}
         with:
-          name: ${{ env.BUNDLE }}
-          path: ${{ env.BUNDLE }}
+          name: octobucket-devel-${{ matrix.arch }}.flatpak
+          path: octobucket-devel-${{ matrix.arch }}.flatpak
+      - name: Pack the repository
+        if: inputs.version
+        run: tar -cf repo-${{ matrix.arch }}.tar repo
+      - uses: actions/upload-artifact@v7
+        if: inputs.version
+        with:
+          name: flatpak-repo-${{ matrix.arch }}
+          path: repo-${{ matrix.arch }}.tar
+          retention-days: 7

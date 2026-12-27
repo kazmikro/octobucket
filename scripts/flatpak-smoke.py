@@ -15,7 +15,7 @@ import sys
 import tempfile
 import time
 
-APP = sys.argv[1] if len(sys.argv) > 1 else "org.octobucket.Octobucket.Devel"
+APP = sys.argv[1] if len(sys.argv) > 1 else "io.github.kazmikro.octobucket"
 ENDPOINT = os.environ.get("OCTO_TEST_S3_ENDPOINT", "http://127.0.0.1:19000")
 KEY = os.environ.get("OCTO_TEST_S3_KEY", "octoroot")
 SECRET = os.environ.get("OCTO_TEST_S3_SECRET", "octoroot-secret-0001")
@@ -67,8 +67,9 @@ class Octod:
 
 
 def stand_input(name):
-    return {"name": name, "provider": "rustfs", "endpoint": ENDPOINT, "region": "us-east-1",
-            "accessKeyId": KEY, "secretAccessKey": SECRET, "pathStyle": True}
+    return {"name": name, "provider": "rustfs",
+            "settings": {"endpoint": ENDPOINT, "region": "us-east-1", "accessKeyId": KEY, "pathStyle": True},
+            "secrets": {"secretAccessKey": SECRET}}
 
 
 def main():
@@ -90,7 +91,7 @@ def main():
         check(len(page["objects"]) == 1 and page["prefixes"] == ["nested/a/b/"], "object listing")
         dest = os.path.join(work, "download")
         job = d.call("job.create", {"name": "smoke", "mode": "copy",
-                                    "source": {"type": "s3", "connectionId": conn, "bucket": "seed-plain", "prefix": "nested"},
+                                    "source": {"type": "connection", "connectionId": conn, "bucket": "seed-plain", "prefix": "nested"},
                                     "dest": {"type": "local", "path": dest}})
         d.call("job.run", {"id": job["id"]})
         state = ""

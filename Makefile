@@ -250,7 +250,7 @@ sftp-logs:
 # --- Flatpak ---------------------------------------------------------------------
 # Uses the org.flatpak.Builder app (flatpak install flathub org.flatpak.Builder)
 # and the user runtimes org.kde.Sdk//6.11 + org.freedesktop.Sdk.Extension.golang//25.08.
-FLATPAK_ID       := org.octobucket.Octobucket.Devel
+FLATPAK_ID       := io.github.kazmikro.octobucket
 FLATPAK_MANIFEST := flatpak/$(FLATPAK_ID).yml
 FLATPAK_BUILDER  ?= flatpak run --filesystem=$(CURDIR) org.flatpak.Builder
 

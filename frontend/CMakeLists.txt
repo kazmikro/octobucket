@@ -1,5 +1,14 @@
 cmake_minimum_required(VERSION 3.25)
-project(octobucket VERSION 0.1.0 LANGUAGES CXX)
+project(octobucket LANGUAGES CXX)
+
+# Releases take it from the git tag (.github/workflows/release.yml).
+if(DEFINED ENV{OCTOBUCKET_VERSION})
+    set(default_version "$ENV{OCTOBUCKET_VERSION}")
+else()
+    set(default_version "0.0.0-dev")
+endif()
+set(OCTOBUCKET_VERSION "${default_version}" CACHE STRING "Application version")
+string(TIMESTAMP OCTOBUCKET_BUILD_DATE "%Y-%m-%d" UTC)
 
 set(QT_MIN_VERSION 6.9)
 set(KF_MIN_VERSION 6.0)
@@ -19,9 +28,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 qt_policy(SET QTP0001 NEW) # resource prefix /qt/qml
 qt_policy(SET QTP0004 NEW)
 
-# Desktop/AppStream id. The ".Devel" id is temporary until the first release; change
-# it here only (manifest file name and id follow it).
-set(OCTOBUCKET_APP_ID "org.octobucket.Octobucket.Devel" CACHE STRING "Application id (reverse DNS)")
+# Desktop/AppStream id, the same as in flatpak/. Installed copies keep their data
+# under it: a new id is a new application for them.
+set(OCTOBUCKET_APP_ID "io.github.kazmikro.octobucket" CACHE STRING "Application id (reverse DNS)")
 
 # Where `make install` / Flatpak puts the Go backend.
 set(OCTOD_INSTALL_PATH "${KDE_INSTALL_FULL_LIBEXECDIR}/octobucket/octod" CACHE FILEPATH "Installed location of the octod backend")

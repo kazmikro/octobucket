@@ -25,13 +25,25 @@
     </ul>
   </description>
   <launchable type="desktop-id">@OCTOBUCKET_APP_ID@.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/kazmikro/octobucket/f44061a/docs/assets/screenshots/browser-light.png</image>
+      <caption>Objects of a bucket with their encryption status</caption>
+      <caption xml:lang="ru">Объекты бакета и состояние их шифрования</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/kazmikro/octobucket/f44061a/docs/assets/screenshots/sync-light.png</image>
+      <caption>A sync job with its dry run</caption>
+      <caption xml:lang="ru">Синхронизация и её пробный запуск</caption>
+    </screenshot>
+  </screenshots>
   <provides>
     <binary>octobucket</binary>
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="@PROJECT_VERSION@" date="2026-11-18">
-      <description><p>Development build.</p></description>
+    <release version="@OCTOBUCKET_VERSION@" date="@OCTOBUCKET_BUILD_DATE@">
+      <url type="details">https://github.com/kazmikro/octobucket/releases</url>
     </release>
   </releases>
 </component>

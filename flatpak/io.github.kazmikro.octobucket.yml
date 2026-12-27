@@ -1,20 +1,20 @@
-# Flatpak manifest (development build).
+# Flatpak manifest: local and CI builds, and the releases on GitHub Pages
+# (.github/workflows/release.yml).
 #
 #   make flatpak          build + install for the current user
 #   make flatpak-smoke    checks inside the sandbox (needs `make rustfs-up`)
-#
-# Before Flathub:
-#   - final app id (also OCTOBUCKET_APP_ID in frontend/CMakeLists.txt)
-#   - Go modules must be vendored or listed as sources (flatpak-go-mod):
-#     Flathub builds have no network; here octod uses --share=network
-#   - homepage / developer in the metainfo
-id: org.octobucket.Octobucket.Devel
+id: io.github.kazmikro.octobucket
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.golang
 command: octobucket
+# A single-file bundle does not carry the separate .Locale extension.
+separate-locales: false
+build-options:
+  env:
+    OCTOBUCKET_VERSION: 0.0.0-dev # releases put the version of the tag here
 finish-args:
   - --share=network                       # S3 endpoints
   - --share=ipc
@@ -55,7 +55,7 @@ modules:
     build-options:
       append-path: /usr/lib/sdk/golang/bin
       build-args:
-        - --share=network # go mod download (local builds only, see above)
+        - --share=network # go mod download
       env:
         GOPATH: /run/build/octod/.go
         GOCACHE: /run/build/octod/.cache
@@ -63,7 +63,7 @@ modules:
         CGO_ENABLED: '0'
         GOFLAGS: -modcacherw # build dir must stay removable
     build-commands:
-      - go build -trimpath -ldflags "-X main.version=0.1.0-flatpak" -o octod ./cmd/octod
+      - go build -trimpath -ldflags "-X main.version=$OCTOBUCKET_VERSION" -o octod ./cmd/octod
       - install -Dm755 octod /app/libexec/octobucket/octod
     sources:
       - type: dir

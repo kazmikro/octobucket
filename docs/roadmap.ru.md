@@ -233,7 +233,7 @@ B), rclone получает его через окружение. Провере
 - [x] `make test-real` на AWS, Hetzner и R2 (EU jurisdiction), включая задания с SSE-C ключами;
   `make test-keyring` с KWallet.
 - [x] Регрессионные тесты Versioning, Object Lock, прерываний и SSE-C (MinIO, AWS, Hetzner).
-- [x] Flatpak: Devel-манифест, сборка в CI и smoke-тест.
+- [x] Flatpak: манифест, сборка в CI и smoke-тест; релиз по тегу в свой репозиторий на GitHub Pages.
 - [x] Kirigami и файловые диалоги через портал; тема следует системной; локализация ru.
 
 **Definition of Done (выполнено):** на AWS и Hetzner можно открыть бакет, увидеть объекты и статусы

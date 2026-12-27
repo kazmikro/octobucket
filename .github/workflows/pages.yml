@@ -36,6 +36,27 @@ jobs:
       - run: npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: 1
+      # A deployment replaces the whole site, so each one carries the Flatpak
+      # repository of the newest release that has it. Any error stops the
+      # deployment: a site without the repository breaks updates for users.
+      - name: Add the Flatpak repository
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: octobucket-flatpak-repo.tar
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[]
+            | select((.draft or .prerelease) | not)
+            | select(any(.assets[]; .name == env.ASSET)) | .tag_name' > "$RUNNER_TEMP/tags"
+          tag=$(head -n1 "$RUNNER_TEMP/tags")
+          if [ -z "$tag" ]; then
+            echo "No release with a Flatpak repository yet"
+            exit 0
+          fi
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "$ASSET" -D "$RUNNER_TEMP"
+          tar -xf "$RUNNER_TEMP/$ASSET" -C dist
+          test -f dist/flatpak/repo/summary.sig
+          test -f dist/octobucket.flatpakref
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist

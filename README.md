@@ -56,7 +56,16 @@ Not every provider can do everything: Octobucket shows what yours supports, see
 
 ## Install
 
-There are no packages yet. Build it from source (on Fedora; needs [mise](https://mise.jdx.dev) and
+As a Flatpak, for x86_64 and aarch64; `flatpak update` brings new versions:
+
+```sh
+flatpak install --user https://kazmikro.github.io/octobucket/octobucket.flatpakref
+```
+
+The [releases](https://github.com/kazmikro/octobucket/releases) also have it as a file. The application
+lock is not available in the Flatpak.
+
+Or build it from source (on Fedora; needs [mise](https://mise.jdx.dev) and
 the [packages listed here](CONTRIBUTING.md#build-and-run)):
 
 ```sh
@@ -66,7 +75,7 @@ mise install
 make run
 ```
 
-or as a [Flatpak](CONTRIBUTING.md#flatpak) with `make flatpak`. A native macOS client is
+`make flatpak` builds [the Flatpak](CONTRIBUTING.md#flatpak) locally. A native macOS client is
 [in progress](macos/README.md).
 
 ### Connect an AI agent

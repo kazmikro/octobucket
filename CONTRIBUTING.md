@@ -22,10 +22,34 @@ make run          # build and start
 ```sh
 flatpak install --user flathub org.flatpak.Builder org.kde.Sdk//6.11 org.kde.Platform//6.11 \
     org.freedesktop.Sdk.Extension.golang//25.08
-make flatpak         # build + install org.octobucket.Octobucket.Devel (temporary id)
+make flatpak         # build + install io.github.kazmikro.octobucket
 make flatpak-run
 make flatpak-smoke   # sandbox checks against the S3 test server
 ```
+
+### Releases
+
+A tag `vX.Y.Z` publishes a version ([release.yml](.github/workflows/release.yml)):
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+GitHub Actions builds the Flatpak for x86_64 and aarch64 with the version of the tag, signs it, creates
+a GitHub release with the bundles and puts the Flatpak repository on the website. Installed copies get
+the version with `flatpak update`.
+
+It needs a signing key, created once, without a passphrase:
+
+```sh
+gpg --batch --passphrase '' --quick-generate-key "Octobucket Flatpak" ed25519 sign never
+gpg --armor --export-secret-keys "=Octobucket Flatpak" | gh secret set FLATPAK_GPG_PRIVATE_KEY -R kazmikro/octobucket
+gpg --armor --export-secret-keys "=Octobucket Flatpak" > octobucket-flatpak-key.asc
+```
+
+Keep `octobucket-flatpak-key.asc` in a safe place outside GitHub and out of the repository. Installed
+copies trust only this key: with another one, users have to add the repository again.
 
 ## Tests
 
